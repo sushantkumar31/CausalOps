@@ -1,0 +1,50 @@
+test_denominators (test_diagnosis.DiagnosisTests.test_denominators) ... ok
+test_expired_window (test_diagnosis.DiagnosisTests.test_expired_window) ... ok
+test_missing_only_has_no_action (test_diagnosis.DiagnosisTests.test_missing_only_has_no_action) ... ok
+test_partial_diagnosis (test_diagnosis.DiagnosisTests.test_partial_diagnosis) ... ok
+test_replay_all_cases (test_diagnosis.DiagnosisTests.test_replay_all_cases) ... ok
+test_same_path_two_sources (test_diagnosis.DiagnosisTests.test_same_path_two_sources) ... ok
+test_shared_dependency_counted_once (test_diagnosis.DiagnosisTests.test_shared_dependency_counted_once) ... ok
+test_asgi (test_integrations.Audit.test_asgi) ... ok
+test_no_longer_failing (test_integrations.Audit.test_no_longer_failing) ... ok
+test_no_scenario_evidence (test_integrations.Audit.test_no_scenario_evidence) ... ok
+test_paired_holdout (test_integrations.Audit.test_paired_holdout) ... ok
+test_sdk (test_integrations.Audit.test_sdk) ... skipped 'SDK extra'
+test_approval (test_lab.Tests.test_approval) ... ok
+test_controls (test_lab.Tests.test_controls) ... ok
+test_expiry (test_lab.Tests.test_expiry) ... ok
+test_failure (test_lab.Tests.test_failure) ... ok
+test_graph (test_lab.Tests.test_graph) ... ok
+test_http (test_lab.Tests.test_http) ... ok
+test_http_recovery (test_lab.Tests.test_http_recovery) ... ok
+test_restart (test_lab.Tests.test_restart) ... ok
+test_scenarios (test_lab.Tests.test_scenarios) ... ok
+test_contract (test_release.ReleaseTests.test_contract) ... ok
+test_drift_replay (test_release.ReleaseTests.test_drift_replay) ... ok
+test_frozen_baseline (test_release.ReleaseTests.test_frozen_baseline) ... ok
+test_preflight_timeout (test_release.ReleaseTests.test_preflight_timeout) ... ok
+test_retention (test_release.ReleaseTests.test_retention) ... ok
+test_storage_denied (test_release.ReleaseTests.test_storage_denied) ... ok
+test_storage_worker_cleanup (test_release.ReleaseTests.test_storage_worker_cleanup) ... ok
+test_chain (test_services.DistributedTests.test_chain) ... ok
+test_independent_approvals (test_services.DistributedTests.test_independent_approvals) ... ok
+test_recovery (test_services.DistributedTests.test_recovery) ... ok
+test_unreachable (test_services.DistributedTests.test_unreachable) ... ok
+test_worker_auth (test_services.DistributedTests.test_worker_auth) ... ok
+test_disjoint_windows (test_services.EvaluationTests.test_disjoint_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 9.468s
+
+OK (skipped=1)
+engine.py 223 / 232 executable lines; missed [70, 116, 129, 135, 191, 247, 248, 249, 250]
+app.py 142 / 190 executable lines; missed [36, 37, 47, 48, 55, 56, 58, 59, 96, 97, 121, 122, 155, 156, 159, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 188, 189, 190, 194, 195, 196, 197, 198, 199, 200, 203]
+telemetry.py 75 / 83 executable lines; missed [9, 11, 23, 43, 48, 50, 52, 63]
+services.py 172 / 198 executable lines; missed [33, 56, 57, 58, 59, 60, 61, 62, 66, 69, 76, 91, 110, 118, 133, 134, 135, 180, 191, 196, 197, 198, 212, 213, 218, 219]
+diagnosis.py 51 / 52 executable lines; missed [43]
+multi_eval.py 50 / 83 executable lines; missed [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 89, 90, 91, 92, 93, 94, 97]
+api_contract.py 81 / 81 executable lines; missed []
+detectors.py 53 / 59 executable lines; missed [63, 64, 65, 66, 67, 68]
+drift_eval.py 41 / 48 executable lines; missed [49, 50, 51, 52, 53, 54, 55]
+tracing_sdk.py 15 / 36 executable lines; missed [12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 43]
+validation_suite.py 28 / 112 executable lines; missed [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 120]
