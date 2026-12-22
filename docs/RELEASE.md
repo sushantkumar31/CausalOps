@@ -16,4 +16,4 @@ On Windows 11 with Python 3.12.10 the local integration suite passed 33 tests wi
 
 ## Release decision
 
-Local evaluation only. The optional ML baseline runs separately. Only the recorded demo is intended for static viewing. Private CI preparation only. No stable tag or license was selected. See KNOWN_ISSUES.md for the remaining gates.
+Local evaluation only. The optional ML baseline runs separately. Only the recorded demo is intended for static viewing. All four jobs passed on Ubuntu and Windows with Python 3.11 and 3.12 in [GitHub Actions run 51133284012](https://github.com/sushantkumar31/CausalOps/actions/runs/51133284012) at b10623e. The Ubuntu 3.12 log confirms all 34 tests passed with FastAPI and OpenTelemetry installed. Both Windows jobs also passed desktop and mobile browser checks. No stable tag or license was selected. See KNOWN_ISSUES.md for the remaining gates.

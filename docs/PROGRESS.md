@@ -29,3 +29,7 @@ Blocked — external dependencies and Git metadata access as previously recorded
 ## Audit and 1.0.0 candidate
 
 Verified the original archive checksum, reran the baseline and stored raw reproduction, corrected event attribution and recovery preflight, tested the optional FastAPI transport, added SDK instrumentation and conditional tests. Ran a fresh matched HTTP comparison and two-fault evaluation. See CASE_STUDY.md for the revised negative and positive findings. Desktop and mobile Edge checks passed. Local FastAPI suite passed 33 with the SDK test skipped. Git history resides in release-source. Origin is the private repository sushantkumar31/CausalOps. License and stable tags are intentionally pending approval.
+
+## Private CI
+
+All four jobs passed on Ubuntu and Windows with Python 3.11 and 3.12 in [GitHub Actions run 51133284012](https://github.com/sushantkumar31/CausalOps/actions/runs/51133284012) at b10623e. The Ubuntu 3.12 log confirms all 34 tests passed with FastAPI and OpenTelemetry installed. Both Windows jobs also passed desktop and mobile browser checks.
