@@ -32,3 +32,7 @@ The corrected run used ten pairs and three seeds. Exact match fell to 24/30 on c
 Keep the statistical incident trigger. Keep the forest offline and the sustained monitor advisory. The output identifies plausible causes, not causal proof. Real production logs, asynchronous calls, clock skew and workloads outside the lab remain unvalidated.
 
 Raw inputs and per-method ablations are under validation/1797948056423033100. The updated paired-fault run is under multi_runs/1797948080522166800. The earlier reproduction is under validation/reproduction.
+
+## Independent hosted repeat
+
+[Ubuntu run 51133952065](https://github.com/sushantkumar31/CausalOps/actions/runs/51133952065) reproduced statistical F1 of 1.000, 0.667 and 0.986 for clean, noisy and missing data. Forest F1 reached 0.767, 0.680 and 0.713 respectively. The narrow advantage on noisy data reversed the local result. Fixed seeds do not fix HTTP timings.

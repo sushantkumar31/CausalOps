@@ -1,4 +1,4 @@
-"""Build source-only release candidate and verify a clean extracted copy."""
+"""Build source-only release and verify a clean extracted copy."""
 from pathlib import Path
 import hashlib
 import re
@@ -8,8 +8,8 @@ import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parent
-ARCHIVE=ROOT/"CausalOps-1.0.0-rc.1.zip"
-PATTERNS=("*.py","*.md","*.toml","requirements*.txt","raw.jsonl","results.json","performance.json",
+ARCHIVE=ROOT/"CausalOps-1.0.0.zip"
+PATTERNS=("LICENSE","*.py","*.md","*.toml","requirements*.txt","raw.jsonl","results.json","performance.json",
           "http_benchmark.json","index.html",".github/workflows/tests.yml",".gitignore",
           "docs/*.md","docs/*.png","docs/*.txt","docs/*.html","docs/*.json",
           "experiments/*/*.json*","multi_runs/*/*.json*","drift_runs/*/*.json*","validation/**/*.json*")

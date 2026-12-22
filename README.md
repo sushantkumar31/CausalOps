@@ -1,6 +1,6 @@
 # CausalOps | Local reliability lab
 
-Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.0.0 release candidate uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
+Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.0.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
 
 ![Inventory slowdown and users outage captured in Edge](docs/dashboard-multiple.png)
 
@@ -16,7 +16,7 @@ On Linux run python3 app.py from the project directory. Open http://127.0.0.1:87
 
 ## Explore a recorded demo
 
-Open [recorded.html](docs/recorded.html) in a browser without starting Python. Select a service pair and remove spans or event labels. Compare the predicted services with the injected pair. This page contains recorded data and cannot change a running lab.
+Try the [read-only demo](https://sushantkumar31.github.io/CausalOps/) or open [recorded.html](docs/recorded.html) in a browser without starting Python. Select a service pair and remove spans or event labels. Compare the predicted services with the injected pair. This page contains recorded data and cannot change a running lab.
 
 ## Operations
 
@@ -85,4 +85,4 @@ Use one server at a time. Both entry points use the same address, storage and re
 - [Architecture and operator API](docs/DECISIONS.md) and [security](docs/SECURITY.md)
 - [Recorded demo](docs/recorded.html) and [release notes](docs/RELEASE.md)
 
-Contributions should preserve loopback binding, add regression tests and retain raw measurements. No license or stable tag has been applied.
+Contributions should preserve loopback binding, add regression tests and retain raw measurements. Released under the [MIT License](LICENSE).

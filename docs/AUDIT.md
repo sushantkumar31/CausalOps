@@ -1,8 +1,8 @@
-# Engineering audit · 1.0.0 candidate
+# Engineering audit · 1.0.0
 
 ## Decision
 
-Proceed with private verification only. No stable tag, public deployment or project license has been applied. Native Git could not write metadata in the original workspace root. A dedicated release-source repository was initialized from the SHA-256-verified 0.9.0 archive. The import commit describes when the snapshot was imported, without backdating.
+Release 1.0.0 under MIT for local use. Publish only the recorded demo as a website. Native Git could not write metadata in the original workspace root. A dedicated release-source repository was initialized from the SHA-256-verified 0.9.0 archive. The import commit describes when the snapshot was imported, without backdating.
 
 ## Implementation review
 

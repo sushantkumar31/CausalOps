@@ -33,3 +33,7 @@ Verified the original archive checksum, reran the baseline and stored raw reprod
 ## Private CI
 
 All four jobs passed on Ubuntu and Windows with Python 3.11 and 3.12 in [GitHub Actions run 51133284012](https://github.com/sushantkumar31/CausalOps/actions/runs/51133284012) at b10623e. The Ubuntu 3.12 log confirms all 34 tests passed with FastAPI and OpenTelemetry installed. Both Windows jobs also passed desktop and mobile browser checks.
+
+## 1.0.0
+
+Approved MIT licensing, stable tagging and public distribution. Five jobs passed in [run 51133952065](https://github.com/sushantkumar31/CausalOps/actions/runs/51133952065). Only recorded telemetry belongs on the public site.
