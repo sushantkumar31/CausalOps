@@ -1,9 +1,0 @@
-# Local operating boundary
-
-Use the lab on a trusted single-user computer. The standard server and FastAPI launcher bind to 127.0.0.1. Do not use a public reverse proxy or expose the control page. Only docs/recorded.html is intended for read-only sharing. It works without network access.
-
-The local HTML contains a random session value. Writes require it in X-Lab, with Host and Origin checks. The token is not an operator login. Local processes able to fetch the page can act as an operator. Workers bind random loopback ports, accept only the known routes and use a separate per-run value supplied by private pipes. Only predefined service identities and actions are accepted. No arbitrary command execution or external registration is supported.
-
-A preview changes no fault. Approval requires the current incident, active matching generation, explicit boolean approval, an unpaused controller and elapsed cooldown. A fresh direct probe must still show a local symptom. Lost transport or expiration escalates. The controller removes only the matching injection. It records new direct and gateway traces and checks both routes for shared targets. The deadline and per-hop timeouts bound verification. Independent requests are made by the same controller, so this is not an external availability monitor. Failures escalate and there is no automatic fault reintroduction. The approval cannot be replayed on a closed incident. SQLite errors can interrupt recording, so inspect history before retrying any request.
-
-The application database may contain incident details, process identifiers and experimental telemetry. Keep lab.db and all sidecars out of source control. Retention and route limits are in DECISIONS.md. No key material is required by the application. CI runs with read-only repository contents. No stable release, licensing or public deployment is automated.

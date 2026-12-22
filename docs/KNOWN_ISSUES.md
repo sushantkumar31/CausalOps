@@ -1,9 +1,0 @@
-# Release limits
-
-- The five HTTP processes share a single host. Optional local mode simulates all calls in-process. Only known services may be registered. Imported traces must be linear.
-- The storage worker uses two SQLite connections for the lock drill. Other lock targets simulate a status. The pool drill uses a one-slot semaphore. CPU work is bounded. Memory pressure and timeout symptoms are simulated. The live missing case uses a marker. Recorded experiments remove actual spans.
-- CPU time may round to zero on Windows. Resident memory can be unavailable. Trace propagation uses traceparent headers and custom JSON. The metrics endpoint uses Prometheus text format. No external collector or Prometheus client package is bundled.
-- Loopback and the session token assume a trusted local machine. Any local process that reads the page can obtain the token. There are no operator accounts. Recovery removes one demo injection. There is no rollback action that reintroduces a fault. Verification uses fresh probes from the controller. An independent external verifier is absent.
-- The case studies are synthetic. Local event tags favor diagnosis. Two sequential requests within 20 seconds can represent unrelated symptoms. Intermittent faults may evade a probe. Detection summaries vary by host, especially timing and ML thresholds.
-- The application uses the standard library HTTP server, custom input checks and unittest. OpenAPI documents all routes but some response shapes are generic. FastAPI shares the existing validation and route contract. Its local integration passed. The SDK integration passed in hosted CI. The local offline environment lacks that dependency. Install optional third-party dependencies separately under their respective licenses.
-- Use the live service locally. Never expose its control endpoints publicly.

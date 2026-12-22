@@ -1,2 +1,0 @@
-# Optional offline evaluation only
-scikit-learn==1.10.0
