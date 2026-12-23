@@ -8,7 +8,7 @@ dest=root/'docs'
 records=[json.loads(line) for line in (root/'multi_runs/1797948080522166800/predictions.jsonl').read_text().splitlines()]
 page="""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>CausalOps | Recorded trials</title>
 <style>
- :root{color-scheme:dark;--bg:#101416;--surface:#171d20;--line:#344247;--ink:#edf3ef;--muted:#a3b4b0;--accent:#83e5ba}
+ :root{color-scheme:dark;--bg:#151613;--surface:#1d201a;--line:#3e4637;--ink:#f1eee4;--muted:#b6b9a8;--accent:#f0bc79}
  *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui;max-width:1080px;margin:auto;padding:clamp(14px,4vw,42px)}
  header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:14px;margin-bottom:24px}
  small,label{color:var(--muted)}a,b{color:var(--accent)}h1,h2{letter-spacing:-.025em}h1{font-size:clamp(24px,4vw,34px)}h2{font-size:17px}

@@ -9,8 +9,16 @@ SCRIPT = b"""<script>
 (async()=>{
 function check(ok,what){if(!ok)throw Error(what)}
 await refresh()
+const initialTheme=document.documentElement.dataset.theme
+$('theme').click()
+check(document.documentElement.dataset.theme!==initialTheme,'theme switch')
+check(localStorage.getItem('causalops.theme')===document.documentElement.dataset.theme,'theme preference')
+$('theme').click()
+document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true}))
+check($('commands').open,'command palette')
+$('commands').close()
 check(d.mode==='http','mode')
-check(window===top||innerWidth===390,'width')
+check(window===top||innerWidth===Number(window.frameElement.dataset.width),'width')
 check(document.documentElement.scrollWidth<=innerWidth,'viewport')
 check(main.textContent.includes('No matching incidents'),'empty')
 const realFetch=window.fetch
@@ -51,15 +59,30 @@ await review(item.id)
 let result=await approve()
 check(result.state==='Resolved','verification')
 check(main.textContent.includes('passed'),'audit')
+tab(1)
+$('stage').value=''
+render()
+const assistant=$('assistant').querySelector('form')
+assistant.elements.question.value='verification'
+await askIncident(assistant)
+check(assistant.querySelector('pre').textContent.includes('/incidents/'),'assistant citation')
+
 tab(3)
 check(main.textContent.includes('Signal changes'),'signals')
 check($('pageTitle').textContent==='Signals','context title')
+check($('signalChart').textContent.includes('measured spans'),'measured chart')
+inspectChart()
+check($('chartDialog').open,'chart inspection')
+$('chartDialog').close()
 check(document.querySelector('nav button[aria-current=page]').textContent==='Signals','navigation state')
 check(main.querySelector('table').querySelectorAll('th').length===main.querySelector('tbody tr').cells.length,'signal columns')
 tab(2)
 check(main.textContent.includes('sustained')&&main.textContent.includes('Top two baseline'),'experiments')
 check(main.textContent.includes('Matched HTTP'),'paired')
 check(main.textContent.includes('CPU autoencoder'),'model comparison')
+showExperiment('models')
+check(main.textContent.includes('CPU autoencoder')&&!main.textContent.includes('Two simultaneous faults'),'experiment selection')
+showExperiment('all')
 check(main.querySelector('th[scope=col]'),'table semantics')
 let downloaded=false
 const click=HTMLAnchorElement.prototype.click
@@ -79,7 +102,10 @@ document.title='BROWSER_PASS'
 class SmokeHandler(Handler):
     def do_GET(self):
         if self.path=='/mobile-frame':
-            page=b'<style>body{margin:0;background:#0a1019}</style><iframe src="/" width="390" height="1500" style="border:0"></iframe>'
+            width, height = self.server.viewport
+            page = (f'<style>body{{margin:0;background:#151613}}</style>'
+                    f'<iframe src="/" data-width="{width}" width="{width}" height="{height}" '
+                    'style="border:0"></iframe>').encode()
             self.send_response(200)
             self.send_header('Content-Type','text/html')
             self.end_headers()
@@ -95,7 +121,13 @@ class SmokeHandler(Handler):
 
     def reply(self,data,status=200,mime=None):
         if self.path=='/' and isinstance(data,bytes):
-            data=data.replace(b'setInterval(refresh,2000)',b'').replace(b'</html>',SCRIPT+b'</html>')
+            script = SCRIPT
+            capture = next((arg.split("=", 1)[1] for arg in sys.argv if arg.startswith("--capture=")), None)
+            if capture in {"0", "1", "2", "3", "4"}:
+                script = script.replace(b"if(innerWidth<700)tab(0)", ("tab("+capture+")").encode())
+            if "--light-capture" in sys.argv:
+                script = script.replace(b"document.title='BROWSER_PASS'", b"applyTheme(true);document.title='BROWSER_PASS'")
+            data=data.replace(b'setInterval(refresh,2000)',b'').replace(b'</html>',script+b'</html>')
         return super().reply(data,status,mime)
 
     def send_header(self,key,value):
@@ -105,14 +137,20 @@ class SmokeHandler(Handler):
 
 
 if __name__=="__main__":
-    mobile='--mobile' in sys.argv
+    dimensions = next((arg.split("=",1)[1] for arg in sys.argv if arg.startswith("--viewport=")), None)
+    mobile = "--mobile" in sys.argv or dimensions is not None
+    viewport = tuple(map(int, dimensions.split("x"))) if dimensions else (390, 1500)
+    screenshot = next((arg.split("=",1)[1] for arg in sys.argv if arg.startswith("--screenshot=")), None)
+
     with Cluster() as cluster, HTTPServer(('127.0.0.1',0),SmokeHandler) as server, tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         server.mobile=mobile
+        server.viewport=viewport
         server.lab=Lab(':memory:',cluster=cluster)
-        server.lab.tick()
+        # Seed observed spans without pre-generating an incident for the empty-state fixture.
+        server.lab.cache.extend(server.lab.request())
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
-            result=subprocess.run([r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','--headless','--disable-gpu','--no-first-run','--disable-background-networking','--user-data-dir='+profile,'--virtual-time-budget=3500','--screenshot='+str(BASE/'docs'/('mobile.png' if mobile else 'experiments.png')),('--window-size=390,1500' if mobile else '--window-size=1440,1950'),f'http://127.0.0.1:{server.server_port}'+('/mobile-frame' if mobile else '')],creationflags=subprocess.CREATE_NO_WINDOW,timeout=25,check=True)
+            result=subprocess.run([r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe','--headless','--disable-gpu','--no-first-run','--disable-background-networking','--user-data-dir='+profile,'--virtual-time-budget=3500','--screenshot='+str(screenshot or BASE/'docs'/('mobile.png' if mobile else 'experiments.png')),(f'--window-size={viewport[0]+24},{viewport[1]+24}' if mobile else '--window-size=1440,1950'),f'http://127.0.0.1:{server.server_port}'+('/mobile-frame' if mobile else '')],creationflags=subprocess.CREATE_NO_WINDOW,timeout=25,check=True)
             title=getattr(server,'outcome','no callback')
             print(title)
             if title!='BROWSER_PASS':

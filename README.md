@@ -103,3 +103,7 @@ Open http://127.0.0.1:8765. From another terminal, check service health with `do
 HTTP recovery sends fresh requests through a short-lived verifier subprocess. The verifier checks the affected worker and gateway routes with the remaining fault state and returns correlated spans. Failure, missing output and timeout escalate the incident. Simulation mode retains in-process verification.
 
 The local read-only assistant accepts one bounded diagnosis or verification question at `/assistant/{id}?q=verification`. Responses cite fields of the selected incident. It uses deterministic retrieval and abstains when a single answer is unsupported. The Recovery view can open the recorded evidence. Docker verification is defined in CI.
+
+## Investigation workbench
+
+The local workbench uses the existing `python app.py` startup. See [design and verification notes](docs/WORKBENCH.md) and [public demo deployment](docs/PAGES.md). The public deployment output contains the recorded explorer only.
