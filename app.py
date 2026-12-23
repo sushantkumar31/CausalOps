@@ -45,8 +45,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/recorded':
             return self.reply((BASE/'docs'/'recorded.html').read_bytes())
         if self.path=='/models':
-            from model_registry import MODELS
-            return self.reply(dict(models=MODELS, drift='/evaluation/drift', signals='/services'))
+            from model_registry import inventory
+            return self.reply(inventory(BASE))
         if self.path=='/evaluation/paired':
             files=sorted((BASE/'validation').glob('[0-9]*/summary.json'))
             return self.reply(json.loads(files[-1].read_text()) if files else {})
@@ -55,12 +55,6 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(json.loads(files[-1].read_text()) if files else {})
         if self.path=='/openapi.json':
             return self.reply(openapi())
-        if self.path=='/evaluation/paired':
-            files=sorted((BASE/'validation').glob('[0-9]*/summary.json'))
-            return self.reply(json.loads(files[-1].read_text()) if files else {})
-        if self.path=='/evaluation/drift':
-            files=sorted((BASE/'drift_runs').glob('[0-9]*/summary.json'))
-            return self.reply(json.loads(files[-1].read_text()) if files else {})
         if self.path=='/evaluation/multiple':
             files=sorted((BASE/'multi_runs').glob('[0-9]*/summary.json'))
             return self.reply(json.loads(files[-1].read_text()) if files else {})

@@ -50,7 +50,11 @@ def normalize(rows):
             raise ValueError('Invalid SDK flag')
         if 'pid' in row and (type(row['pid'])!=int or not 0<row['pid']<2**32):
             raise ValueError('Invalid process')
-        if row['parent'] in by_parent:
+        parent = row['parent']
+        span = row.get('span')
+        if (parent is not None and not isinstance(parent, str)) or not isinstance(span, str):
+            raise ValueError('Invalid span reference')
+        if parent in by_parent:
             raise ValueError('Duplicate or branched span')
         by_parent[row['parent']]=row
     ordered=[]
@@ -85,8 +89,16 @@ def metrics(rows):
     for name in GRAPH:
         group=[r for r in rows if r['service']==name]
         if group:
+            durations = sorted(row['ms'] for row in group)
+            percentiles = {
+                f'p{p}_ms': durations[math.ceil(p * len(durations) / 100) - 1]
+                if len(durations) >= minimum else None
+                for p, minimum in ((50, 2), (95, 20), (99, 100))
+            }
             summary[name]=dict(requests=len(group),errors=sum(r['code']!=200 for r in group),
                                mean_ms=sum(r['ms'] for r in group)/len(group),
                                dependency_errors=sum(r['event']=='dependency' and r['code']!=200 for r in group),
-                               cpu_ms=sum(r.get('cpu_ms',0) for r in group) if all('cpu_ms' in r for r in group) else None)
+                               cpu_ms=sum(r['cpu_ms'] for r in group)
+                               if all(r.get('cpu_ms') is not None for r in group) else None,
+                               **percentiles)
     return summary
