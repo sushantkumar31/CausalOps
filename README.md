@@ -16,7 +16,7 @@ On Linux run python3 app.py from the project directory. Open http://127.0.0.1:87
 
 ## Explore a recorded demo
 
-Try the [read-only demo](https://sushantkumar31.github.io/CausalOps/) or open [recorded.html](docs/recorded.html) in a browser without starting Python. Select a service pair and remove spans or event labels. Compare the predicted services with the injected pair. This page contains recorded data and cannot change a running lab.
+Try the [read-only demo](https://causalops.pages.dev/) or open [recorded.html](docs/recorded.html) in a browser without starting Python. Select a service pair and remove spans or event labels. Compare the predicted services with the injected pair. This page contains recorded data and cannot change a running lab.
 
 ## Operations
 
