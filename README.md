@@ -1,12 +1,12 @@
 # CausalOps | Local reliability lab
 
-Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.1.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
+Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.2.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
 
 ![Inventory slowdown and users outage captured in Edge](docs/dashboard-multiple.png)
 
 ## Run locally
 
-Download the [recommended stable v1.1.0 ZIP](https://github.com/sushantkumar31/CausalOps/releases/download/v1.1.0/CausalOps-1.1.0.zip), extract it into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
+Download the [recommended stable v1.2.0 ZIP](https://github.com/sushantkumar31/CausalOps/releases/download/v1.2.0/CausalOps-1.2.0.zip), extract it into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
 
 ```powershell
 python app.py

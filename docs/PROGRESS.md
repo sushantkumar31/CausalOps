@@ -57,3 +57,13 @@ Added a versioned model inventory endpoint and CPU autoencoder evaluator with ma
 Main 1beae16 passed all seven jobs in GitHub Actions run 51313578239. The existing release ZIP matched its SHA-256 sidecar. CPU artifact 17653203326 was inspected without rerunning evaluation. Mean F1 across seed splits, in autoencoder / Isolation Forest / statistical order: clean 0.9697 / 0.6642 / 1.0000, noise 0.6944 / 0.6340 / 0.6667, missing spans 0.9552 / 0.6081 / 0.9855, and no event tags 0.9697 / 0.6642 / 1.0000. The signed-in GitHub release form disconnected during file attachment. Publication and download verification remain pending.
 
 Flagship finalization adds strict imported span reference validation, sample-gated latency percentiles, full healthy trace checks in the recovery verifier, and a dashboard model comparison tied to the preserved CPU artifact. The release job on main uses the tested archive, waits for the matrix and experiment jobs, and verifies the downloaded checksum after publishing.
+
+## Stable v1.1.0 published
+
+Main 089d81399b83396ce1b4cdfe85dd4324f3b35d53 passed the seven validation jobs and the separate publication job in run 51392814594. GitHub created the stable tag at that commit and downloaded the published ZIP and checksum successfully. The ZIP contains 98 members. SHA-256: cf5bf40e022c559f9f63e483630da8095ec3380b3a2496e142d77f6509409201. The Windows smoke test extracted that archive and reached the dashboard, /shop/orders and /models. Local coverage was 970/1228 selected executable lines, 38 tests passed, and one SDK test skipped. The public recorded demo showed the deployed topology and model comparison.
+
+## Workspace redesign
+
+The previous mobile navigation wrapped the Recovery tab onto a second row. The Overview displayed a p95 before enough samples had accumulated, and the Signals percentile heading lacked a corresponding data cell. The redesigned shell keeps all five entries visible on phones, gives each view its own heading, uses scoped table headers and bounded scroll regions, and avoids refreshing focused workspace controls. Incident investigation can retrieve cited evidence without leaving the page. The recorded explorer shares the same dark neutral palette and remains read-only.
+
+The existing Edge desktop and 390-pixel browser workflows passed with navigation and table semantics assertions. Existing experimental artifacts were reused. Offline training workflows can still run explicitly from Actions.

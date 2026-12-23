@@ -53,9 +53,14 @@ check(result.state==='Resolved','verification')
 check(main.textContent.includes('passed'),'audit')
 tab(3)
 check(main.textContent.includes('Signal changes'),'signals')
+check($('pageTitle').textContent==='Signals','context title')
+check(document.querySelector('nav button[aria-current=page]').textContent==='Signals','navigation state')
+check(main.querySelector('table').querySelectorAll('th').length===main.querySelector('tbody tr').cells.length,'signal columns')
 tab(2)
 check(main.textContent.includes('sustained')&&main.textContent.includes('Top two baseline'),'experiments')
 check(main.textContent.includes('Matched HTTP'),'paired')
+check(main.textContent.includes('CPU autoencoder'),'model comparison')
+check(main.querySelector('th[scope=col]'),'table semantics')
 let downloaded=false
 const click=HTMLAnchorElement.prototype.click
 HTMLAnchorElement.prototype.click=function(){downloaded=this.download.endsWith('.json')&&this.href.startsWith('blob:')}
