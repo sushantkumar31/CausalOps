@@ -1,0 +1,30 @@
+{
+  "clean": {
+    "n": 36,
+    "baseline": 36,
+    "full": 36,
+    "no_propagation": 36,
+    "no_local_evidence": 36
+  },
+  "noise": {
+    "n": 36,
+    "baseline": 35,
+    "full": 32,
+    "no_propagation": 36,
+    "no_local_evidence": 32
+  },
+  "missing": {
+    "n": 36,
+    "baseline": 31,
+    "full": 28,
+    "no_propagation": 31,
+    "no_local_evidence": 27
+  },
+  "no_events": {
+    "n": 36,
+    "baseline": 36,
+    "full": 36,
+    "no_propagation": 36,
+    "no_local_evidence": 36
+  }
+}

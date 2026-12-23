@@ -64,3 +64,16 @@ A sustained vote requires three of five rules twice consecutively, except errors
 The preceding sections preserve the original 0.9.0 results. See CASE_STUDY.md for corrected measurements. The historical Isolation Forest result did not reproduce exactly. On rerun it labeled all 36 HTTP test windows anomalous, yielding 18 true positives and 18 false positives. The earlier model detected only four faults with zero false positives. Threshold fitting and timing features are sensitive to local load and these small samples.
 
 Run python validation_suite.py with the optional ML dependencies for a fresh holdout. Use python multi_eval.py for the two-fault comparison. Both write timestamped directories. GET /evaluation/paired reads the most recent paired HTTP summary. The method codes A, D, T, L and H mean severity, caller propagation, finish time, observed log and historical evidence. Each four-letter combination omits the absent component. Raw timings in validation/http_current.json use the corrected generator. The captured v0.9.0 experiments are retained for comparison.
+
+## Route-specific graph ranking replay
+
+Run `python graph_eval.py validation/1797948056423033100/windows.jsonl`. The replay uses the original held-out fault windows and their same four telemetry variants. Candidate features use observed spans and known route topology. Ground truth is read only to count first-choice hits. The replay is exploratory because the archived test set was available during development.
+
+| Condition | Published baseline | Full candidate | Without propagation | Without local evidence |
+|---|---:|---:|---:|---:|
+| Clean | 36/36 | 36/36 | 36/36 | 36/36 |
+| Noise | 35/36 | 32/36 | 36/36 | 32/36 |
+| Missing spans | 31/36 | 28/36 | 31/36 | 27/36 |
+| No event tags | 36/36 | 36/36 | 36/36 | 36/36 |
+
+Candidate ablations hold preparation fixed. The published reference also differs in history use and span aggregation. Within the candidate, the propagation feature reduced noise and missing-span accuracy. Retain the deployed ranker pending fresh held-out results. Counts are preserved in graph-replay.txt.

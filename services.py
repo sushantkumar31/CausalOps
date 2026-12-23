@@ -9,6 +9,9 @@ import secrets
 import signal
 import threading
 import sqlite3
+import subprocess
+import sys
+from pathlib import Path
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -197,11 +200,27 @@ class Cluster:
             self.close()
             raise
 
-    def request(self, route, root, faults, rng):
-        active = {n:f[:2] for n,f in faults.items() if f[2]>time.monotonic()
+    @staticmethod
+    def active_faults(faults, rng):
+        return {n:f[:2] for n,f in faults.items() if f[2]>time.monotonic()
                   and (f[0] not in ("errors","intermittent") or rng.random()<f[1]/4)}
+    def request(self, route, root, faults, rng):
+        active = self.active_faults(faults, rng)
         rows = invoke(self.ports,self.token,root,route,active,uuid.uuid4().hex)
         rows[-1]["parent"] = None
+        return rows
+
+    def verify_recovery(self, target, faults, rng, timeout):
+        payload = dict(ports=self.ports, token=self.token, target=target,
+                       faults=self.active_faults(faults, rng))
+        response = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("recovery_probe.py"))],
+            input=json.dumps(payload), capture_output=True, text=True,
+            timeout=timeout, check=True,
+        )
+        rows = json.loads(response.stdout)
+        if not rows:
+            raise ValueError("Missing verification telemetry")
         return rows
 
     def close(self):

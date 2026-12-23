@@ -1,6 +1,6 @@
 # CausalOps | Local reliability lab
 
-Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.0.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
+Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.1.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
 
 ![Inventory slowdown and users outage captured in Edge](docs/dashboard-multiple.png)
 
@@ -86,3 +86,20 @@ Use one server at a time. Both entry points use the same address, storage and re
 - [Recorded demo](docs/recorded.html) and [release notes](docs/RELEASE.md)
 
 Contributions should preserve loopback binding, add regression tests and retain raw measurements. Released under the [MIT License](LICENSE).
+
+## Docker
+
+Use Docker Engine on Linux, or Docker Desktop with host networking already enabled. The app and workers retain their loopback bindings. Use a trusted workstation and keep port 8765 free before starting.
+
+```powershell
+docker build -t causalops:preview .
+docker run --rm --init --name causalops --network host --cap-drop ALL --security-opt no-new-privileges --mount type=volume,src=causalops-data,dst=/data causalops:preview
+```
+
+Open http://127.0.0.1:8765. From another terminal, check service health with `docker inspect --format '{{.State.Health.Status}}' causalops` and stop it with `docker stop causalops`. The named volume persists across runs. The publish-free smoke test in CI uses an isolated network namespace and probes the running app through `docker exec`.
+
+## Development preview
+
+HTTP recovery sends fresh requests through a short-lived verifier subprocess. The verifier checks the affected worker and gateway routes with the remaining fault state and returns correlated spans. Failure, missing output and timeout escalate the incident. Simulation mode retains in-process verification.
+
+The local read-only assistant accepts one bounded diagnosis or verification question at `/assistant/{id}?q=verification`. Responses cite fields of the selected incident. It uses deterministic retrieval and abstains when a single answer is unsupported. The Recovery view can open the recorded evidence. Docker verification is defined in CI.

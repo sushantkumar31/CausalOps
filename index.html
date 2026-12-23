@@ -25,6 +25,16 @@ let driftReport,multiReport,httpReport,d,mode=0,selected='gateway',key,report,cu
 function tab(n){mode=n;$('searchBar').style.display=n===1?'flex':'none';document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));$('controls').hidden=n===2;$('controls').style.display=n===2?'none':'flex';render()}
 async function post(path,body){$('notice').textContent='Processing…';try{let r=await fetch(path,{method:'POST',headers:{'X-Lab':'__TOKEN__'},body:JSON.stringify(body)}),v=await r.json();$('notice').textContent=v.error||v.state||v.status||'';await refresh();return v}catch{$('notice').textContent='Request failed. Check incident history before retrying.';return {}}}
 function inject(){return post('/inject',{service:$('target').value,fault:$('fault').value,level:+$('level').value})}
+async function incidentEvidence(button){
+  const output=button.parentElement.querySelector('pre');
+  try {
+    const response=await fetch('/assistant/'+encodeURIComponent(button.dataset.id)+'?q=verification');
+    if(!response.ok) throw new Error('Unavailable');
+    output.textContent=JSON.stringify(await response.json(),null,2);
+  } catch (_) {
+    output.textContent='Verification evidence unavailable';
+  }
+}
 async function review(id){let v=await post('/recover',{id});if(v.dryRun&&!v.paused){key=id;$('message').textContent=v.action+' on '+v.target+' and run health probes?';$('modal').showModal()}}
 function approve(){$('modal').close();return post('/recover',{id:key,approve:true})}
 function pick(n){selected=n;$('target').value=n;render()}
@@ -42,7 +52,7 @@ $('tiles').innerHTML=[['Open incidents',open.length],['Success rate',g.length?pc
 if(mode===3){
 main.innerHTML='<article><h2>Service signals</h2><small>Rolling window · sustained alerts are advisory · memory is the latest resident working set</small>'+table(['Service','Errors / requests','Mean ms','EWMA ms','RAM MiB','Signal'],Object.entries(d.services).map(([n,v])=>[n,(v.metrics.errors??0)+' / '+(v.metrics.requests??0),v.metrics.mean_ms?.toFixed(2)??'–',v.monitor.ewma?.toFixed(2)??'–',v.rss_bytes?(v.rss_bytes/1048576).toFixed(1):'–',v.monitor.missing?'Missing':v.monitor.alert?'Alert':v.monitor.warm?'Normal':'Warming up']))+'</article><article><h2>Signal changes</h2>'+events(d.alerts)+'</article>';return}
 if(mode===4){
-main.innerHTML='<article><div class=row><h2>Recovery · '+(d.paused?'paused':'approval required')+'</h2><button onclick="togglePause()">'+(d.paused?'Resume':'Pause')+' recovery</button></div><p>Each approval removes one incident’s injected fault and checks the service and affected routes.</p>'+table(['Target','State','Verification','Action'],d.incidents.map(x=>[x.target,x.state,x.after?x.after.length+' probes · '+(x.state==='Resolved'?'passed':'review required'):'–',open.includes(x)&&!d.paused?'<button data-id="'+x.id+'" onclick="review(this.dataset.id)">Preview</button>':'–']))+'</article><article><h2>Audit history</h2>'+events(d.audit)+'</article>';return}
+main.innerHTML='<article><div class=row><h2>Recovery · '+(d.paused?'paused':'approval required')+'</h2><button onclick="togglePause()">'+(d.paused?'Resume':'Pause')+' recovery</button></div><p>Each approval removes one incident’s injected fault and checks the service and affected routes.</p>'+table(['Target','State','Verification','Action'],d.incidents.map(x=>[x.target,x.state,x.after?'<button data-id="'+x.id+'" onclick="incidentEvidence(this)">Evidence</button><pre aria-live="polite"></pre>'+x.after.length+' spans · '+(x.state==='Resolved'?'passed':'review required'):'–',open.includes(x)&&!d.paused?'<button data-id="'+x.id+'" onclick="review(this.dataset.id)">Preview</button>':'–']))+'</article><article><h2>Audit history</h2>'+events(d.audit)+'</article>';return}
 if(mode===2){
 const latest=httpReport?.test
 const httpPanel=latest?'<article><h2>Archive · v0.9 HTTP detection</h2><small>Three requests per window · '+latest.ranked_first+' of '+latest.incidents+' injected causes ranked first · '+httpReport.unique_traces+' traces across all splits</small>'+table(['Method','Detected','Missed','False alarms','Recall','F1'],['stat','forest','hybrid'].map(k=>{let v=latest[k];return [k,v.tp,v.fn,v.fp,pct(v.recall),v.f1.toFixed(3)]}))+'</article>':''
@@ -69,5 +79,6 @@ if(dx && (dx.roots.length || dx.gaps.length || dx.uncertain.length)){
 let expanded=$('evidence')?.open;main.innerHTML=panel;if(expanded&&$('evidence'))$('evidence').open=true
 }
 async function refresh(){try{const response=await fetch('/state');if(!response.ok)throw Error('Unavailable');const next=await response.json();if(!next.graph||!Array.isArray(next.spans))throw Error('Invalid data');d=next;$('controls').inert=false;if(!$('target').options.length){for(let n of Object.keys(d.graph))$('target').add(new Option(n,n));for(let n of d.scenarios)$('fault').add(new Option(n,n))} $('live').textContent='● LIVE   /   '+d.mode.toUpperCase()+' / '+d.active.length+' active';render()}catch{$('live').textContent='Offline';$('controls').inert=true;$('modal').close();$('tiles').replaceChildren();d=null;main.innerHTML='<article role="alert"><h2>Telemetry unavailable</h2>Reconnecting to the local lab…</article>'}}
+const modelLink=document.createElement('a');modelLink.href='/models';modelLink.textContent='Model inventory and drift links';modelLink.target='_blank';modelLink.rel='noopener';document.body.append(modelLink);
 fetch('/evaluation/paired').then(r=>r.json()).then(r=>{pairedReport=r;render()});fetch('/evaluation/drift').then(r=>r.json()).then(r=>{driftReport=r;render()});fetch('/evaluation/multiple').then(r=>r.json()).then(r=>{multiReport=r;render()});fetch('/evaluation/http').then(r=>r.json()).then(r=>{httpReport=r;render()});fetch('/evaluation').then(r=>r.json()).then(r=>{report=r;render()});refresh();setInterval(refresh,2000)
 </script></html>

@@ -5,6 +5,7 @@ test_partial_diagnosis (test_diagnosis.DiagnosisTests.test_partial_diagnosis) ..
 test_replay_all_cases (test_diagnosis.DiagnosisTests.test_replay_all_cases) ... ok
 test_same_path_two_sources (test_diagnosis.DiagnosisTests.test_same_path_two_sources) ... ok
 test_shared_dependency_counted_once (test_diagnosis.DiagnosisTests.test_shared_dependency_counted_once) ... ok
+test_supported_unsupported_ambiguous_and_untrusted_text (test_incident_assistant.AssistantReplay.test_supported_unsupported_ambiguous_and_untrusted_text) ... ok
 test_asgi (test_integrations.Audit.test_asgi) ... ok
 test_no_longer_failing (test_integrations.Audit.test_no_longer_failing) ... ok
 test_no_scenario_evidence (test_integrations.Audit.test_no_scenario_evidence) ... ok
@@ -19,6 +20,8 @@ test_http (test_lab.Tests.test_http) ... ok
 test_http_recovery (test_lab.Tests.test_http_recovery) ... ok
 test_restart (test_lab.Tests.test_restart) ... ok
 test_scenarios (test_lab.Tests.test_scenarios) ... ok
+test_real_probes_and_duplicate (test_recovery_probe.IndependentRecovery.test_real_probes_and_duplicate) ... ok
+test_timeout_escalates (test_recovery_probe.IndependentRecovery.test_timeout_escalates) ... ok
 test_contract (test_release.ReleaseTests.test_contract) ... ok
 test_drift_replay (test_release.ReleaseTests.test_drift_replay) ... ok
 test_frozen_baseline (test_release.ReleaseTests.test_frozen_baseline) ... ok
@@ -34,16 +37,16 @@ test_worker_auth (test_services.DistributedTests.test_worker_auth) ... ok
 test_disjoint_windows (test_services.EvaluationTests.test_disjoint_windows) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 9.468s
+Ran 37 tests in 20.187s
 
 OK (skipped=1)
-engine.py 223 / 232 executable lines; missed [70, 116, 129, 135, 191, 247, 248, 249, 250]
-app.py 142 / 190 executable lines; missed [36, 37, 47, 48, 55, 56, 58, 59, 96, 97, 121, 122, 155, 156, 159, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 188, 189, 190, 194, 195, 196, 197, 198, 199, 200, 203]
+engine.py 234 / 243 executable lines; missed [70, 116, 129, 135, 191, 247, 248, 249, 250]
+app.py 144 / 205 executable lines; missed [37, 38, 48, 49, 56, 57, 59, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 111, 112, 136, 137, 170, 171, 174, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 203, 204, 205, 209, 210, 211, 212, 213, 214, 215, 218]
 telemetry.py 75 / 83 executable lines; missed [9, 11, 23, 43, 48, 50, 52, 63]
-services.py 172 / 198 executable lines; missed [33, 56, 57, 58, 59, 60, 61, 62, 66, 69, 76, 91, 110, 118, 133, 134, 135, 180, 191, 196, 197, 198, 212, 213, 218, 219]
+services.py 188 / 215 executable lines; missed [36, 59, 60, 61, 62, 63, 64, 65, 69, 72, 79, 94, 113, 121, 136, 137, 138, 183, 194, 199, 200, 201, 223, 231, 232, 237, 238]
 diagnosis.py 51 / 52 executable lines; missed [43]
 multi_eval.py 50 / 83 executable lines; missed [62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 88, 89, 90, 91, 92, 93, 94, 97]
-api_contract.py 81 / 81 executable lines; missed []
+api_contract.py 84 / 84 executable lines; missed []
 detectors.py 53 / 59 executable lines; missed [63, 64, 65, 66, 67, 68]
 drift_eval.py 41 / 48 executable lines; missed [49, 50, 51, 52, 53, 54, 55]
 tracing_sdk.py 15 / 36 executable lines; missed [12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 43]
