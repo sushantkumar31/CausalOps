@@ -1,12 +1,12 @@
 # CausalOps | Local reliability lab
 
-Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.2.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
+Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.3.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
 
-![Inventory slowdown and users outage captured in Edge](docs/dashboard-multiple.png)
+![Service graph and selected-service signals in the workbench](docs/investigation-workbench.png)
 
 ## Run locally
 
-Download the [recommended stable v1.2.0 ZIP](https://github.com/sushantkumar31/CausalOps/releases/download/v1.2.0/CausalOps-1.2.0.zip), extract it into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
+Download the [recommended stable v1.3.0 ZIP](https://github.com/sushantkumar31/CausalOps/releases/download/v1.3.0/CausalOps-1.3.0.zip), extract it into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
 
 ```powershell
 python app.py
@@ -103,3 +103,7 @@ Open http://127.0.0.1:8765. From another terminal, check service health with `do
 HTTP recovery sends fresh requests through a short-lived verifier subprocess. The verifier checks the affected worker and gateway routes with the remaining fault state and returns correlated spans. Failure, missing output and timeout escalate the incident. Simulation mode retains in-process verification.
 
 The local read-only assistant accepts one bounded diagnosis or verification question at `/assistant/{id}?q=verification`. Responses cite fields of the selected incident. It uses deterministic retrieval and abstains when a single answer is unsupported. The Recovery view can open the recorded evidence. Docker verification is defined in CI.
+
+## Investigation workbench
+
+The local workbench uses the existing `python app.py` startup. See [design and verification notes](docs/WORKBENCH.md) and [public demo deployment](docs/PAGES.md). The public deployment output contains the recorded explorer only.

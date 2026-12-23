@@ -67,3 +67,7 @@ Main 089d81399b83396ce1b4cdfe85dd4324f3b35d53 passed the seven validation jobs a
 The previous mobile navigation wrapped the Recovery tab onto a second row. The Overview displayed a p95 before enough samples had accumulated, and the Signals percentile heading lacked a corresponding data cell. The redesigned shell keeps all five entries visible on phones, gives each view its own heading, uses scoped table headers and bounded scroll regions, and avoids refreshing focused workspace controls. Incident investigation can retrieve cited evidence without leaving the page. The recorded explorer shares the same dark neutral palette and remains read-only.
 
 The existing Edge desktop and 390-pixel browser workflows passed with navigation and table semantics assertions. Existing experimental artifacts were reused. Offline training workflows can still run explicitly from Actions.
+
+## Investigation workbench
+
+Reorganized the Overview around the live dependency graph and service inspector. Added a sample-window latency chart, a trace waterfall, incident severity filters, experiment views, a separate recovery approval and verification layout, and persistent theme and navigation controls. Browser screenshots and Cloudflare build preparation are documented in WORKBENCH.md and PAGES.md. Historical releases and deployed URLs are unchanged.

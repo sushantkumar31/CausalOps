@@ -17,3 +17,4 @@ CausalOps-*.sha256
 .integration/
 .clean*/
 release-source/
+/public-demo/

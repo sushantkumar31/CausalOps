@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CausalOps · Reliability lab</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23151613%27/%3E%3Cpath d=%27M5 7h10v4H9v10h6v4H5zm13 4h4v3h5v4h-5v3h-4z%27 fill=%27%23f0bc79%27/%3E%3C/svg%3E"><title>CausalOps · Reliability lab</title>
 <style>
 :root {
   color-scheme:dark;
@@ -62,27 +62,92 @@ dialog::backdrop{background:#080c0cd1}
   article{padding:12px}th,td{padding:8px}h1{font-size:23px}
   g[role=button] text{font-size:17px}g[role=button] text[font-size]{font-size:13px}
 }
+html[data-theme=light]{color-scheme:light;--bg:#f2efe8;--surface:#fcfaf5;--inset:#eae6dc;--hover:#e5dfd1;--line:#b8afa0;--ink:#24251f;--muted:#50564a;--accent:#814018;--warning:#8e3825;--focus:#7d431f}
+:root{--bg:#151613;--surface:#1d201a;--inset:#10120f;--hover:#2b3027;--line:#3e4637;--ink:#f1eee4;--muted:#b6b9a8;--accent:#f0bc79;--warning:#ffa78e;--focus:#f4ce95;--rail:168px}
+.primary{color:#27190d}.primary:hover{background:var(--accent);filter:brightness(1.12)}
+html[data-theme=light] .primary{color:#fff}
+header{position:sticky;top:0;z-index:2}#live{margin-left:auto}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.42fr);gap:0;border:1px solid var(--line);background:var(--surface);margin-bottom:14px}
+.workbench article{border:0;background:none;border-radius:0;margin:0}
+.workbench article+article{border-left:1px solid var(--line);margin:0}
+.workbench h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+.telemetry-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.telemetry-strip div{border-top:1px solid var(--line);padding-top:6px}
+.telemetry-strip b{display:block;font:600 15px ui-monospace,monospace}
+.chart{margin:12px 0}.chart svg{min-height:82px}
+.chart svg text,.graph text{fill:var(--ink);font-family:ui-monospace,monospace}
+.graph rect{fill:var(--inset);stroke:var(--line)}.graph [aria-pressed=true] rect{stroke:var(--accent);stroke-width:2.5}
+.graph-status{font-size:12px}.graph path{stroke:var(--muted)}
+.tab-strip{margin-bottom:12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:5px;padding-bottom:7px}
+.tab-strip button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.experiment-chart meter{width:min(180px,26vw);vertical-align:middle}
+.chart-controls button{min-height:32px}.chart-controls label{display:flex;align-items:center;gap:6px}
+#commands form{display:grid;gap:6px}#commands button{text-align:left}
+html[data-rail=compact] {--rail:112px}html[data-rail=compact] nav .nav-label{display:none}
+@media(max-width:840px){.workbench{grid-template-columns:1fr}.workbench article+article{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){header{gap:6px}header button{padding:4px 6px;min-height:34px;font-size:11px}header #rail{display:none}header #live{font-size:10px}}
 </style>
 <a class="skip" href="#workspace-main">Skip to workspace</a>
-<header><svg aria-hidden="true" style="width:26px" viewBox="0 0 32 32"><path d="M27 8L16 2 4 9v14l12 7 11-6M4 16h8l4-7 4 14 3-7h8" stroke="var(--accent)" stroke-width="2.5" fill="none"/></svg><b>CausalOps</b><small id="live" role="status">Connecting</small></header>
+<header><svg aria-hidden="true" style="width:24px" viewBox="0 0 32 32"><path d="M5 7h10v4H9v10h6v4H5zm13 4h4v3h5v4h-5v3h-4z" fill="var(--accent)"/></svg><b>CausalOps</b><small id="live" role="status">Connecting</small><button id="rail" type="button" aria-pressed="false">Compact nav</button><button id="theme" type="button">Light theme</button><button id="launcher" type="button" title="Ctrl or Command + K">Commands</button></header>
 <nav aria-label="Workspace"><span class="nav-label">Reliability lab</span><button class=on aria-current="page" onclick="tab(0)">Overview</button><button onclick="tab(1)">Incidents</button><button onclick="tab(2)">Experiments</button><button onclick="tab(3)">Signals</button><button onclick="tab(4)">Recovery</button></nav>
 <div class="workspace"><div class="page-heading"><h1 id="pageTitle">Overview</h1><p id="pageContext">Commerce stack · rolling 150 spans</p></div>
-<div class=row id=searchBar style="display:none;margin-bottom:12px"><input type=search placeholder="Search service or ID" aria-label="Filter incidents" id=query oninput="render()"><select id=stage onchange="render()" aria-label="Status"><option value="">All states<option>Awaiting approval<option>Resolved<option>Escalated</select></div>
+<div class=row id=searchBar style="display:none;margin-bottom:12px"><input type=search placeholder="Search service or ID" aria-label="Filter incidents" id=query oninput="render()"><select id=stage onchange="render()" aria-label="Status"><option value="">All states<option>Awaiting approval<option>Resolved<option>Escalated</select><select id="severity" aria-label="Severity" onchange="render()"><option value="">All severities</option><option>high</option><option>warning</option></select></div>
 <div id=tiles class=tiles></div>
 <article id=controls class=row><label>Target<select id=target></select></label><label>Scenario<select id=fault></select></label><label>Intensity<select id=level><option>1<option selected>2<option>3</select></label><button onclick="inject()">Run for 60 s</button><span id=notice role=status></span></article>
 <main id="workspace-main" tabindex="-1" aria-label="Lab workspace"><article role="status">Loading telemetry…</article></main></div><dialog id=modal><h2>Review recovery</h2><p id=message></p><button onclick="modal.close()">Cancel</button> <button class=primary onclick="approve()">Approve &amp; verify</button></dialog>
 <dialog id="traceView"><h2>Distributed trace</h2><small id="traceKey"></small><div id="traceRows"></div><p><button onclick="this.closest('dialog').close()">Close</button></p></dialog>
+<dialog id="commands"><h2>Go to workspace</h2><form method="dialog" id="commandList"></form></dialog>
+<dialog id="chartDialog"><h2>Latency inspection</h2><div id="expandedChart"></div><form method="dialog"><button>Close</button></form></dialog>
 <script>
 async function inspectTrace(id){
- const response=await fetch('/traces/'+id)
- $('traceKey').textContent=id
- $('traceRows').innerHTML=response.ok?table(['Service','PID','Code','Elapsed ms','CPU ms','DB ms'],(await response.json()).reverse().map(r=>[r.service,r.pid??'-',r.code||'missing',r.ms,r.cpu_ms??'-',r.db_ms?.toFixed(3)??'-'])):'Trace expired'
- $('traceView').showModal()
+ $('traceKey').textContent=id;
+ $('traceRows').textContent='Loading trace…';
+ $('traceView').showModal();
+ try{
+  const response=await fetch('/traces/'+encodeURIComponent(id));
+  if(!response.ok)throw Error();
+  const rows=(await response.json()).reverse();
+  const timed=rows.filter(r=>r.code&&Number.isFinite(r.end)&&Number.isFinite(r.ms));
+  const origin=Math.min(...timed.map(r=>r.end*1000-r.ms));
+  const duration=Math.max(1,...timed.map(r=>r.end*1000-origin));
+  const waterfall=r=>timed.includes(r)?'<svg viewBox="0 0 200 12" role="img" aria-label="'+r.ms+' milliseconds, shared trace timeline"><rect x="'+Math.max(0,(r.end*1000-r.ms-origin)*200/duration)+'" width="'+Math.max(1,r.ms*200/duration)+'" y="1" height="10" fill="var(--accent)"/></svg>':'—';
+  $('traceRows').innerHTML='<p>Shared trace timeline · '+(timed.length?duration.toFixed(1)+' ms observed':'timing unavailable')+'</p>'+table(['Service','PID','Code','Elapsed ms','CPU ms','DB ms','Timeline'],rows.map(r=>[r.service,r.pid??'—',r.code||'missing',r.ms,r.cpu_ms??'—',r.db_ms?.toFixed(3)??'—',waterfall(r)]));
+ }catch(_){$('traceRows').textContent='Trace unavailable or expired.'}
+
 }
 const $=id=>document.getElementById(id), main=document.querySelector('main'),pct=x=>(100*x).toFixed(1)+'%',table=(heads,rows)=>'<div class="table-scroll"><table><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 let driftReport,multiReport,httpReport,d,mode=0,selected='gateway',key,report,current
 const pages = [['Overview','Commerce stack · rolling 150 spans'],['Incidents','Investigate ranked hypotheses and their supporting evidence'],['Experiments','Recorded synthetic workloads and offline model comparisons'],['Signals','Latency, resource usage and advisory alerts'],['Recovery','Review approvals and inspect verification history']];
-function tab(n){mode=n;$('tiles').style.display=n===0?'':'none';$('pageTitle').textContent=pages[n][0];$('pageContext').textContent=pages[n][1];$('searchBar').style.display=n===1?'flex':'none';document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===n);if(i===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('controls').hidden=n===2;$('controls').style.display=n===2?'none':'flex';render()}
+function preference(k,v){
+ try{if(v!==undefined)localStorage.setItem(k,v);else return localStorage.getItem(k)}catch(_){}
+}
+function applyTheme(light){
+ document.documentElement.dataset.theme=light?'light':'dark';
+ $('theme').textContent=light?'Dark theme':'Light theme';
+}
+applyTheme(preference('causalops.theme')==='light'||(!preference('causalops.theme')&&matchMedia('(prefers-color-scheme: light)').matches));
+$('theme').onclick=()=>{const light=document.documentElement.dataset.theme!=='light';applyTheme(light);preference('causalops.theme',light?'light':'dark')};
+function applyRail(compact){document.documentElement.dataset.rail=compact?'compact':'';$('rail').setAttribute('aria-pressed',String(compact))}
+applyRail(preference('causalops.rail')==='compact');
+$('rail').onclick=()=>{const compact=document.documentElement.dataset.rail!=='compact';applyRail(compact);preference('causalops.rail',compact?'compact':'expanded')};
+pages.forEach(([name],n)=>{const button=document.createElement('button');button.value=name;button.textContent=name;button.onclick=()=>tab(n);$('commandList').append(button)});
+$('launcher').onclick=()=>{$('commands').showModal()};
+document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();if(!$('commands').open&&!document.querySelector('dialog[open]'))$('commands').showModal()}});
+let signalsWindow=30,experimentView='all';
+function latencyChart(rows,threshold){
+ const points=rows.filter(r=>r.code&&Number.isFinite(r.ms)&&Number.isFinite(r.end)).slice(-signalsWindow);
+ if(!points.length)return '<p>No measured spans for this selection.</p>';
+ const first=points[0].end,last=points.at(-1).end;
+ const max=Math.max(1,threshold||0,...points.map(r=>r.ms));
+ const x=r=> last===first?48:48+520*(r.end-first)/(last-first);
+ const y=v=>124-98*v/max;
+ const guides=[0,max/2,max].map(v=>'<path d="M48 '+y(v)+'H568" stroke="var(--line)"/><text x="2" y="'+(y(v)+4)+'">'+v.toFixed(0)+'</text>').join('');
+ const limit=threshold?'<path d="M48 '+y(threshold)+'H568" stroke="var(--warning)" stroke-dasharray="5 4"/>':'';
+ return '<figure class="chart"><figcaption>'+points.length+' measured spans · '+(last-first).toFixed(1)+' s observed · ms'+(threshold?' · dashed line is the latency floor':'')+'</figcaption><svg viewBox="0 0 584 145" role="img" aria-label="Observed request latency in milliseconds">'+guides+limit+points.map(r=>'<circle cx="'+x(r)+'" cy="'+y(r.ms)+'" r="4" fill="'+(r.code===200?'var(--accent)':'var(--warning)')+'"><title>'+new Date(r.end*1000).toLocaleTimeString()+' · '+r.ms+' ms · HTTP '+r.code+'</title></circle>').join('')+'</svg></figure>';
+}
+function inspectChart(){const source=$('signalChart');if(source){$('expandedChart').innerHTML=source.innerHTML;$('chartDialog').showModal()}}
+function showExperiment(value){experimentView=value;render();main.querySelector('[data-experiment="'+value+'"]')?.focus()}
+function tab(n){mode=n;$('tiles').style.display=n===0?'':'none';$('pageTitle').textContent=pages[n][0];$('pageContext').textContent=pages[n][1];$('searchBar').style.display=n===1?'flex':'none';document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===n);if(i===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('controls').hidden=n!==0;$('controls').style.display=n!==0?'none':'flex';render()}
 async function post(path,body){$('notice').textContent='Processing…';try{let r=await fetch(path,{method:'POST',headers:{'X-Lab':'__TOKEN__'},body:JSON.stringify(body)}),v=await r.json();$('notice').textContent=v.error||v.state||v.status||'';await refresh();return v}catch{$('notice').textContent='Request failed. Check incident history before retrying.';return {}}}
 function inject(){return post('/inject',{service:$('target').value,fault:$('fault').value,level:+$('level').value})}
 async function askIncident(form){
@@ -106,7 +171,7 @@ async function incidentEvidence(button){
     output.textContent='Verification evidence unavailable';
   }
 }
-async function review(id){let v=await post('/recover',{id});if(v.dryRun&&!v.paused){key=id;$('message').textContent=v.action+' on '+v.target+' and run health probes?';$('modal').showModal()}}
+async function review(id){let v=await post('/recover',{id});if(v.dryRun&&!v.paused){key=id;$('message').textContent=v.action+' on '+v.target+'. '+v.impact+'. Approval is rechecked against the active fault and cooldown before execution.';$('modal').showModal()}}
 function approve(){$('modal').close();return post('/recover',{id:key,approve:true})}
 function pick(n){selected=n;$('target').value=n;render()}
 function togglePause(){return post('/control',{paused:!d.paused})}
@@ -121,9 +186,19 @@ if(!d)return
 let s=d.spans,g=s.filter(x=>x.service==='gateway'),open=d.incidents.filter(i=>i.state==='Awaiting approval'),m=g.map(x=>x.ms).sort((a,b)=>a-b)
 $('tiles').innerHTML=[['Open incidents',open.length],['Success rate',g.length?pct(g.filter(x=>x.code===200).length/g.length):'—'],['Gateway p95',m.length>=20?m[Math.ceil(m.length*.95)-1]+' ms':'Collecting samples'],['Requests / sec',g.length>1?((g.length-1)/Math.max(.001,g.at(-1).end-g[0].end)).toFixed(1):'—']].map(([a,b])=>'<article><small>'+a+'</small><b>'+b+'</b></article>').join('')
 if(mode===3){
-main.innerHTML='<article><h2>Service signals</h2><small>Rolling window · sustained alerts are advisory · memory is the latest resident working set</small>'+table(['Service','Errors / requests','Mean ms','p50 / p95 / p99 ms','EWMA ms','RAM MiB','Signal'],Object.entries(d.services).map(([n,v])=>[n,(v.metrics.errors??0)+' / '+(v.metrics.requests??0),v.metrics.mean_ms?.toFixed(2)??'–',[50,95,99].map(p=>v.metrics['p'+p+'_ms']?.toFixed(2)??'–').join(' / '),v.monitor.ewma?.toFixed(2)??'–',v.rss_bytes?(v.rss_bytes/1048576).toFixed(1):'–',v.monitor.missing?'Missing':v.monitor.alert?'Alert':v.monitor.warm?'Normal':'Warming up']))+'</article><article><h2>Signal changes</h2>'+events(d.alerts)+'</article>';return}
+const chart='<article><h2>'+selected+' request latency</h2><div class="row chart-controls"><label>Service <select aria-label="Signal service" onchange="pick(this.value)">'+Object.keys(d.graph).map(n=>'<option '+(n===selected?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Sample window <select onchange="signalsWindow=+this.value;render()">'+[15,30,60].map(n=>'<option '+(n===signalsWindow?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button onclick="inspectChart()">Inspect chart</button></div><div id="signalChart">'+latencyChart(s.filter(r=>r.service===selected),d.floor)+'</div></article>';
+
+main.innerHTML=chart+'<article><h2>Service signals</h2><small>Rolling window · sustained alerts are advisory · memory is the latest resident working set</small>'+table(['Service','Errors / requests','Mean ms','p50 / p95 / p99 ms','EWMA ms','RAM MiB','Signal'],Object.entries(d.services).map(([n,v])=>[n,(v.metrics.errors??0)+' / '+(v.metrics.requests??0),v.metrics.mean_ms?.toFixed(2)??'–',[50,95,99].map(p=>v.metrics['p'+p+'_ms']?.toFixed(2)??'–').join(' / '),v.monitor.ewma?.toFixed(2)??'–',v.rss_bytes?(v.rss_bytes/1048576).toFixed(1):'–',v.monitor.missing?'Missing':v.monitor.alert?'Alert':v.monitor.warm?'Normal':'Warming up']))+'</article><article><h2>Signal changes</h2>'+events(d.alerts)+'</article>';return}
 if(mode===4){
-main.innerHTML='<article><div class=row><h2>Recovery · '+(d.paused?'paused':'approval required')+'</h2><button onclick="togglePause()">'+(d.paused?'Resume':'Pause')+' recovery</button></div><p>Each approval removes one incident’s injected fault and checks the service and affected routes.</p>'+table(['Target','State','Verification','Action'],d.incidents.map(x=>[x.target,x.state,x.after?'<button data-id="'+x.id+'" onclick="incidentEvidence(this)">Evidence</button><pre aria-live="polite"></pre>'+x.after.length+' spans · '+(x.state==='Resolved'?'passed':'review required'):'–',open.includes(x)&&!d.paused?'<button data-id="'+x.id+'" onclick="review(this.dataset.id)">Preview</button>':'–']))+'</article><article><h2>Audit history</h2>'+events(d.audit)+'</article>';return}
+ const approval=open.length?table(['Proposed action','Service','Severity','Action'],open.map(item=>[
+  'Disable current demo fault',item.target,item.severity,d.paused?'Paused':'<button data-id="'+item.id+'" onclick="review(this.dataset.id)">Preview</button>'
+ ])):'<p>No recoveries awaiting approval.</p>';
+ const completed=d.incidents.filter(item=>item.state==='Resolved'||item.state==='Escalated');
+ const history=completed.length?table(['Service','State','Verification'],completed.map(item=>[
+  item.target,item.state,item.after?'<button data-id="'+item.id+'" onclick="incidentEvidence(this)">Evidence</button><pre aria-live="polite"></pre> '+item.after.length+' spans · '+(item.state==='Resolved'?'passed':'review required'):'No verification recorded'
+ ])):'<p>No completed or escalated recoveries.</p>';
+ main.innerHTML='<article><div class="row"><h2>Pending approvals</h2><button onclick="togglePause()">'+(d.paused?'Resume':'Pause')+' recovery</button></div><p>'+ (d.paused?'Recovery is paused.':'Recovery checks the current fault and cooldown at approval.')+'</p>'+approval+'</article><article><h2>Verification history</h2>'+history+'</article><article><h2>Audit history</h2>'+events(d.audit)+'</article>';return
+}
 if(mode===2){
 const latest=httpReport?.test
 const httpPanel=latest?'<article><h2>Archive · v0.9 HTTP detection</h2><small>Three requests per window · '+latest.ranked_first+' of '+latest.incidents+' injected causes ranked first · '+httpReport.unique_traces+' traces across all splits</small>'+table(['Method','Detected','Missed','False alarms','Recall','F1'],['stat','forest','hybrid'].map(k=>{let v=latest[k];return [k,v.tp,v.fn,v.fp,pct(v.recall),v.f1.toFixed(3)]}))+'</article>':''
@@ -131,22 +206,42 @@ const multiPanel=multiReport?.complete?'<article><h2>Two simultaneous faults · 
 const driftPanel='<article><div class=row><h2>Changing workloads</h2><button onclick="exportResults()">Export JSON</button><a style="color:#a9c9ff" href="/recorded" target="_blank">Explore recorded trials</a></div><small>1,800 synthetic samples · 15 episodes · delay measured in samples</small>'+table(['Detector','F1','False positives','Episodes','Mean delay'],Object.entries(driftReport||{}).map(([n,r])=>[n,r.f1.toFixed(3),r.false_positives,r.detected_episodes,r.mean_delay_samples?.toFixed(2)??'–']))+'</article>'
 const matched=pairedReport?.clean?'<article><h2>Matched HTTP comparison · 72 held-out windows</h2><small>Three seeds · one or two observations may be missing. Each row reuses the same requests for both methods.</small>'+table(['Condition','Statistical F1','Forest F1','Top 1','Seed range'],Object.entries(pairedReport).map(([k,r])=>[k.replaceAll('_',' '),r.stat.f1.toFixed(3),r.forest.f1.toFixed(3),pct(r.top1.ADTLH),r.seed_range.map(pct).join(' – ')]))+'</article>':''
 const cpu=modelReport?.cpu_f1;
-const modelPanel=cpu ? '<article><h2>Model comparison</h2><p>Mean F1 across three seeded synthetic holdouts. Statistical detection is active. Forest and autoencoder are offline.</p>'+table(['Telemetry','Statistical','Isolation Forest','CPU autoencoder'],Object.entries(cpu).map(([k,v])=>[k.replaceAll('_',' '),v.statistical.toFixed(4),v.forest.toFixed(4),v.autoencoder.toFixed(4)]))+'</article>' : '<article><h2>Model comparison</h2><p>'+ (modelReport?'Results unavailable':'Loading measured results…')+'</p></article>';
-main.innerHTML=modelPanel+matched+driftPanel+multiPanel+httpPanel+(report?.count?'<article><h2>Archive · v0.9 in-process diagnosis · '+report.count+' total trials</h2>'+table(['Method','Top 1','Top 3','MRR','Missing · top 1','Mean µs'],Object.entries(report.ranking).map(([n,r])=>[n,pct(r.top1),pct(r.top3),r.mrr.toFixed(3),pct(r.missing),r.mean_us.toFixed(1)]))+'<h2>Detection</h2>'+table(['Method','Precision','Recall','F1','False alarms'],Object.entries(report.detection).map(([n,r])=>[n,...Object.values(r).map(pct)]))+'</article>':'Run evaluate.py and reload.');return}
-const visible=mode!==1?d.incidents:d.incidents.filter(x=>(x.target+' '+x.id).includes($('query').value.trim().toLowerCase())&&(!$('stage').value||x.state===$('stage').value))
+const modelPanel=cpu ? '<article><h2>Model comparison</h2><p>Mean F1 across three seeded synthetic holdouts. Statistical detection is active. Forest and autoencoder are offline.</p>'+table(['Telemetry','Statistical','Isolation Forest','CPU autoencoder'],Object.entries(cpu).map(([k,v])=>[k.replaceAll('_',' '),v.statistical.toFixed(4),v.forest.toFixed(4),v.autoencoder.toFixed(4)+' <meter min=0 max=1 value=+v.autoencoder+ aria-label="Autoencoder F1"></meter>']))+'</article>' : '<article><h2>Model comparison</h2><p>'+ (modelReport?'Results unavailable':'Loading measured results…')+'</p></article>';
+const tabs='<div class="tab-strip" aria-label="Experiment display">'+[['all','All evidence'],['models','Detector comparison'],['drift','Workload drift'],['faults','Simultaneous faults']].map(([k,label])=>'<button data-experiment="'+k+'" aria-pressed="'+(k===experimentView)+'" onclick="showExperiment(this.dataset.experiment)">'+label+'</button>').join('')+'</div>';
+if(experimentView!=='all'){main.innerHTML=tabs+({models:modelPanel+matched,drift:driftPanel,faults:multiPanel}[experimentView]||'');return}
+main.innerHTML=tabs+modelPanel+matched+driftPanel+multiPanel+httpPanel+(report?.count?'<article><h2>Archive · v0.9 in-process diagnosis · '+report.count+' total trials</h2>'+table(['Method','Top 1','Top 3','MRR','Missing · top 1','Mean µs'],Object.entries(report.ranking).map(([n,r])=>[n,pct(r.top1),pct(r.top3),r.mrr.toFixed(3),pct(r.missing),r.mean_us.toFixed(1)]))+'<h2>Detection</h2>'+table(['Method','Precision','Recall','F1','False alarms'],Object.entries(report.detection).map(([n,r])=>[n,...Object.values(r).map(pct)]))+'</article>':'Run evaluate.py and reload.');return}
+const visible=mode!==1?d.incidents:d.incidents.filter(x=>(x.target+' '+x.id).includes($('query').value.trim().toLowerCase())&&(!$('stage').value||x.state===$('stage').value)&&(!$('severity').value||x.severity===$('severity').value))
 let i=visible.find(x=>x.id===current)||visible.find(x=>open.includes(x))||visible[0]
 let panel='<article><h2>Incident investigation</h2>'+(i?'<small>'+i.id.slice(0,8)+' · '+i.severity+'</small><h2 class=warn>'+i.target+' · '+i.state+'</h2>'+table(['Candidate','Score',''],i.ranking.map(x=>[x.service,x.score,'<progress max=1 value="'+x.score+'"></progress>']))+'<p><small>Evidence score, not probability · A severity / D callers / T timing / L log / H history</small></p>'+(open.includes(i)&&!d.paused?'<button class=primary onclick="review(\''+i.id+'\')">Preview recovery</button>':'')+'<details id=evidence><summary>Evidence and timeline</summary><pre>'+JSON.stringify(i,null,2)+'</pre></details>':'<small>No matching incidents. Check filters or run a scenario.</small>')+'</article>'
 if(i&&mode===1)panel=panel.replace('</article>','<h2>Timeline</h2>'+table(['Time','Transition'],i.timeline.map(([t,state])=>[new Date(t*1000).toLocaleTimeString(),state]))+'<p>Prior incidents for this service in view · '+d.incidents.filter(x=>x.target===i.target&&x.timeline[0][0]<i.timeline[0][0]).length+'</p></article>')
+if(i&&mode===1){
+ const traces=[...new Set([...(i.before||[]),...(i.after||[])].map(span=>span.trace))].filter(id=>/^[0-9a-f]{32}$/.test(id));
+ if(traces.length)panel=panel.replace('</article>','<h2>Recorded incident traces</h2><div class="row">'+traces.map(id=>'<button data-trace="'+id+'" onclick="inspectTrace(this.dataset.trace)">'+id.slice(0,10)+'</button>').join('')+'</div></article>');
+}
 if(i&&mode===1)panel=panel.replace('</article>','<details id="assistant"><summary>Incident assistant</summary><form data-id="'+i.id+'" onsubmit="event.preventDefault();askIncident(this)"><label>Question <input name="question" maxlength="160" required placeholder="What supports the diagnosis?"></label> <button type="submit">Retrieve evidence</button><pre aria-live="polite"></pre></form></details></article>');
 if(mode===1)panel='<div class=grid><article><h2>Recent incidents</h2>'+table(['Time','Target','Status'],visible.map(x=>[new Date(x.timeline[0][0]*1000).toLocaleTimeString(),'<button onclick="current=\''+x.id+'\';render()">'+x.target+'</button>',x.state]))+'</article>'+panel+'</div>'
 else{
-let coords={gateway:[68,105],users:[258,46],orders:[216,166],inventory:[371,166],storage:[524,105]}
-let nodes=Object.entries(coords).map(([n,[x,y]])=>{let r=s.findLast(a=>a.service===n),c=!r?'#8290aa':r.code!==200||r.ms>d.floor?'#ffac76':'#55ddba';return '<g role="button" tabindex="0" aria-label="Select '+n+'" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();this.dispatchEvent(new MouseEvent(&quot;click&quot;))}" onclick="pick(\''+n+'\')"><rect x="'+(x-58)+'" y="'+(y-28)+'" width="116" height="56" rx="10" fill="'+(selected===n?'#2d4239':'#182723')+'" stroke="'+c+'"/><text text-anchor="middle" x="'+x+'" y="'+y+'" fill="white">'+n+'</text><text text-anchor="middle" x="'+x+'" y="'+(y+17)+'" fill="'+c+'" font-size="11">'+(r?r.ms+' ms':'waiting')+'</text></g>'}).join('')
+const coords={gateway:[70,112],users:[231,46],orders:[220,180],inventory:[370,180],storage:[524,112]};
+const edges=Object.entries(d.graph).flatMap(([parent,children])=>children.map(child=>{
+ const [x,y]=coords[parent],[u,v]=coords[child],dx=u-x,dy=v-y;
+ const boundary=Math.min(57/Math.abs(dx),25/Math.abs(dy));
+ const clearance=3/Math.hypot(dx,dy);
+ const start=boundary+clearance,end=1-boundary-clearance;
+ return '<path d="M'+(x+dx*start)+' '+(y+dy*start)+'L'+(x+dx*end)+' '+(y+dy*end)+'" fill="none" stroke-width="1.5" marker-end="url(#flow)"/>';
+})).join('');
+const nodes=Object.entries(coords).map(([n,[x,y]])=>{
+ const span=s.findLast(r=>r.service===n);
+ const status=!span||!span.code?'No sample':span.code!==200?(span.event==='dependency'?'Dependency error':'Request error'):span.ms>d.floor?'Slow':'Observed OK';
+ return '<g role="button" tabindex="0" aria-label="Select '+n+'" aria-pressed="'+(n===selected)+'" onkeydown="if(event.keyCode===13||event.keyCode===32){event.preventDefault();this.dispatchEvent(new MouseEvent(&quot;click&quot;))}" data-service="'+n+'" onclick="pick(this.dataset.service)"><rect x="'+(x-57)+'" y="'+(y-25)+'" width="114" height="50" rx="3"/><text x="'+x+'" y="'+(y-2)+'" text-anchor="middle">'+n+'</text><text class="graph-status" x="'+x+'" y="'+(y+13)+'" text-anchor="middle">'+status+'</text></g>';
+}).join('');
+const msel=d.services[selected]?.metrics||{};
+const measurements=[['Requests',msel.requests],['Errors',msel.errors],['Mean ms',msel.mean_ms?.toFixed(1)],...([50,95,99].map(p=>['p'+p+' ms',msel['p'+p+'_ms']?.toFixed(1)]))];
+const service='<article><h2>'+selected+'</h2><small>Latest service samples</small><div class="telemetry-strip">'+measurements.map(([k,v])=>'<div><small>'+k+'</small><b>'+(v??'—')+'</b></div>').join('')+'</div><p>Related incidents in view · '+d.incidents.filter(row=>row.target===selected).length+'</p><button onclick="tab(1);$(&quot;query&quot;).value=selected;render()">Inspect incidents</button></article>';
 let a=s.filter(x=>x.service===selected).reverse()
-panel='<div class=grid><article><h2>Service dependencies</h2><small>Calls flow left to right · select a service</small><svg viewBox="0 0 600 216"><path d="M68 105L258 46 524 105 371 166H216L68 105" fill="none" stroke="#536c91" stroke-width="2"/>'+nodes+'</svg><h2>Gateway latency · ms</h2><svg viewBox="0 0 600 98">'+g.map((r,j)=>{let h=Math.max(3,r.ms*90/Math.max(1,...m));return '<rect x="'+j*600/g.length+'" y="'+(95-h)+'" width="'+540/g.length+'" height="'+h+'" rx="2" fill="'+(r.code===200?'#83e5ba':'#ffbe8c')+'"><title>'+r.ms+' ms</title></rect>'}).join('')+'</svg></article>'+panel+'</div><article><h2>'+selected+' · recent spans</h2>'+table(['Time','Trace','Status','Event','Latency'],a.slice(0,7).map(r=>[new Date(r.end*1000).toLocaleTimeString(),'<button data-key="'+r.trace+'" onclick="inspectTrace(this.dataset.key)">'+r.trace.slice(0,10)+'</button>',r.code||'missing',r.event||'—',r.ms+' ms']))+'</article>'
+panel='<div class="workbench"><article><h2>Service dependencies</h2><svg class="graph" viewBox="0 0 600 224" aria-label="Service call graph"><defs><marker id="flow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none"/></marker></defs>'+edges+nodes+'</svg><h2>Gateway latency</h2>'+latencyChart(g,0)+'</article>'+service+'</div>'+panel+'<article><h2>'+selected+' · recent spans</h2>'+table(['Time','Trace','Status','Event','Latency'],a.slice(0,7).map(r=>[new Date(r.end*1000).toLocaleTimeString(),'<button data-key="'+r.trace+'" onclick="inspectTrace(this.dataset.key)">'+r.trace.slice(0,10)+'</button>',r.code||'missing',r.event||'—',r.ms+' ms']))+'</article>'
 }
 const dx=d.diagnosis
-if(dx && (dx.roots.length || dx.gaps.length || dx.uncertain.length)){
+if(mode===1 && dx && (dx.roots.length || dx.gaps.length || dx.uncertain.length)){
  const warnings=[...dx.gaps.map(x=>'Missing span · '+x),...dx.uncertain]
  panel='<article style="margin-bottom:16px"><div class=row><b>Cross-service diagnosis</b><span class=warn>'+dx.state+'</span><small>Latest traces within 20 s · '+dx.routes.join(' / ')+'</small></div>'+(dx.roots.length?table(['Likely cause','Observed route','Evidence'],dx.roots.map(n=>[n,Object.keys(dx.evidence[n]).join(', '),[...new Set(Object.values(dx.evidence[n]))].join(' · ')])):'<p>Insufficient evidence to identify a cause.</p>')+warnings.map(x=>'<small>'+x+'</small>').join(' · ')+'</article>'+panel
 }
@@ -155,7 +250,7 @@ main.innerHTML=panel;
 if(evidenceOpen&&$('evidence'))$('evidence').open=true;
 if(existingAssistant&&$('assistant')?.querySelector('form').dataset.id===existingAssistant.querySelector('form').dataset.id)$('assistant').replaceWith(existingAssistant);
 }
-async function refresh(){try{const response=await fetch('/state');if(!response.ok)throw Error('Unavailable');const next=await response.json();if(!next.graph||!Array.isArray(next.spans))throw Error('Invalid data');d=next;$('controls').inert=false;if(!$('target').options.length){for(let n of Object.keys(d.graph))$('target').add(new Option(n,n));for(let n of d.scenarios)$('fault').add(new Option(n,n))} $('live').textContent='● LIVE   /   '+d.mode.toUpperCase()+' / '+d.active.length+' active';if(!main.contains(document.activeElement))render()}catch{$('live').textContent='Offline';$('controls').inert=true;$('modal').close();$('tiles').replaceChildren();d=null;main.innerHTML='<article role="alert"><h2>Telemetry unavailable</h2>Reconnecting to the local lab…</article>'}}
+async function refresh(){try{const response=await fetch('/state');if(!response.ok)throw Error('Unavailable');const next=await response.json();if(!next.graph||!Array.isArray(next.spans))throw Error('Invalid data');d=next;$('controls').inert=false;if(!$('target').options.length){for(let n of Object.keys(d.graph))$('target').add(new Option(n,n));for(let n of d.scenarios)$('fault').add(new Option(n,n))} $('live').textContent='● LOCAL LAB / '+d.mode.toUpperCase()+' / '+d.active.length+' active faults';if(!main.contains(document.activeElement))render()}catch{$('live').textContent='Offline';$('controls').inert=true;$('modal').close();$('tiles').replaceChildren();d=null;main.innerHTML='<article role="alert"><h2>Telemetry unavailable</h2>Reconnecting to the local lab…</article>'}}
 let modelReport;
 fetch('/models').then(r=>{if(!r.ok) throw new Error();return r.json()})
   .then(r=>{modelReport=r;render()})
