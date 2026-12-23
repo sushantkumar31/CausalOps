@@ -452,6 +452,65 @@
         }
       }
     },
+    "/assistant/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          {
+            "name": "q",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request denied, invalid input or unavailable service"
+          }
+        }
+      }
+    },
+    "/models": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request denied, invalid input or unavailable service"
+          }
+        }
+      }
+    },
     "/audit": {
       "get": {
         "parameters": [

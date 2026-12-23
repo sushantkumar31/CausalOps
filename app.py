@@ -1,4 +1,5 @@
 import sqlite3
+from urllib.parse import parse_qs, urlsplit
 import json, time, threading, secrets, os
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -43,6 +44,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply((BASE/'index.html').read_bytes().replace(b'__TOKEN__',TOKEN.encode()))
         if self.path=='/recorded':
             return self.reply((BASE/'docs'/'recorded.html').read_bytes())
+        if self.path=='/models':
+            from model_registry import MODELS
+            return self.reply(dict(models=MODELS, drift='/evaluation/drift', signals='/services'))
         if self.path=='/evaluation/paired':
             files=sorted((BASE/'validation').glob('[0-9]*/summary.json'))
             return self.reply(json.loads(files[-1].read_text()) if files else {})
@@ -73,6 +77,20 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(page(lab,self.path))
                 except ValueError:
                     return self.reply({'error':'Invalid page'},400)
+            if self.path.startswith('/assistant/'):
+                from incident_assistant import answer
+                parts = urlsplit(self.path)
+                try:
+                    query = parse_qs(parts.query, max_num_fields=1, strict_parsing=True)
+                    if set(query) != {"q"} or len(query["q"]) != 1 or len(query["q"][0]) > 160:
+                        raise ValueError()
+                except ValueError:
+                    return self.reply({"error": "Use one question of up to 160 characters"}, 400)
+                key = parts.path.removeprefix('/assistant/')
+                row = lab.db.execute('SELECT data FROM incidents WHERE id=?', (key,)).fetchone()
+                if row:
+                    return self.reply(answer(json.loads(row[0]), query["q"][0]))
+                return self.reply({'error':'Unknown incident'}, 404)
             if self.path.startswith('/incidents/'):
                 row=lab.db.execute('SELECT data FROM incidents WHERE id=?',(self.path[11:],)).fetchone()
                 return self.reply(json.loads(row[0]) if row else {'error':'Unknown incident'},200 if row else 404)

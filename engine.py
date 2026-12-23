@@ -251,11 +251,23 @@ class Lab:
             del self.faults[n]
             self.recent_paths.clear()
             transition(i,FLOW[8])
-            route='users' if n=='users' else 'orders'
-            i['after']=self.request(root=n)+self.request(route)
-            if n in ("gateway","storage"):
-                i["after"]+=self.request("users")
-            failed=bool(detect(i["after"],[],self.floor)) or time.monotonic()>=deadline
+            from subprocess import SubprocessError
+            from recovery_probe import probe_plan
+            i['verification'] = 'worker-http-subprocess' if self.cluster else 'in-process-simulation'
+            try:
+                if self.cluster:
+                    i['after'] = self.cluster.verify_recovery(
+                        n, self.faults, self.rng, max(0, deadline-time.monotonic()))
+                else:
+                    i['after'] = [span for root, route in probe_plan(n)
+                                  for span in self.request(route, root)]
+                failed = (not i['after'] or any(span["code"] != 200 for span in i['after'])
+                          or bool(detect(i['after'], [], self.floor))
+                          or time.monotonic() >= deadline)
+            except (SubprocessError, ValueError, OSError):
+                i['after'] = []
+                i['verification_error'] = 'Independent probe failed or timed out'
+                failed = True
             transition(i,'Escalated' if failed else 'Resolved')
             self.record("audit",i["state"],incident=id,service=n)
             self.save(i)

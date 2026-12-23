@@ -36,12 +36,15 @@ PAGES={"/audit":"audit","/anomalies":"alerts","/incidents":"incidents"}
 
 def openapi():
     paths={}
-    get="/health /health/{service} /state /services /shop/orders /shop/users /diagnosis /metrics /graph /logs /traces /traces/{id} /imports/{id} /incidents /incidents/{id} /audit /anomalies /evaluation /evaluation/http /evaluation/multiple /evaluation/drift /evaluation/paired /openapi.json"
+    get="/health /health/{service} /state /services /shop/orders /shop/users /diagnosis /metrics /graph /logs /traces /traces/{id} /imports/{id} /incidents /incidents/{id} /assistant/{id} /models /audit /anomalies /evaluation /evaluation/http /evaluation/multiple /evaluation/drift /evaluation/paired /openapi.json"
     for method,names in [("get",get.split()),("post",INPUTS)]:
         for name in names:
             params=[]
             for key in re.findall(r"{(\w+)}",name):
                 params.append({"in":"path","name":key,"required":True,"schema":SERVICE if key=="service" else ID})
+            if name == "/assistant/{id}":
+                params.append(dict(name="q", required=True, schema={"type":"string","maxLength":160},
+                                   **{"in":"query"}))
             if name in PAGES:
                 for key,maximum,minimum in [("limit",100,1),("offset",1000,0)]:
                     params.append({"in":"query","name":key,"schema":dict(type="integer",minimum=minimum,maximum=maximum)})

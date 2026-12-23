@@ -37,3 +37,17 @@ All four jobs passed on Ubuntu and Windows with Python 3.11 and 3.12 in [GitHub 
 ## 1.0.0
 
 Approved MIT licensing, stable tagging and public distribution. Five jobs passed in [run 51133952065](https://github.com/sushantkumar31/CausalOps/actions/runs/51133952065). Only recorded telemetry belongs on the public site.
+
+## Platform preview baseline, December 23
+
+Reviewed the stable source, local snapshot history and public main. Local unittest reported 32 passes and two optional skips. See REQUIREMENTS_MATRIX.md for the remaining scope. Work is staged on dev/platform-preview. Next action: verify the shared API and worker entry points, then package a loopback-only Docker deployment and smoke-test it where Docker is available.
+
+Docker image and isolated Ubuntu runtime smoke job added. Local Docker CLI exists but its Desktop Linux engine pipe denies access. Container CI has not run on this branch. Existing application bindings are unchanged.
+
+Graph replay and ablations completed on 36 archived held-out faults per condition. Propagation hurt noisy and missing telemetry. Existing diagnosis retained. Next milestone is independent recovery verification and failure-path tests.
+
+The HTTP recovery verifier now runs outside the controller process. The local assistant supports structured incident diagnosis and verification citations. Nine recovery and diagnosis tests and eight deterministic assistant fixtures passed. PyTorch is unavailable in the local environments. The candidate graph ranker remains offline. Docker Desktop refused local daemon access, so the container job is the remote validation path.
+
+Consolidated local verification: 37 tests discovered, 36 passed with FastAPI and one OpenTelemetry SDK skip. Selected-module line coverage was 963/1220 (78.9%), excluding the verifier child process. The assistant fixture replay passed all eight cases. GitHub automatic approval review rejected upload of the preview source because it did not recognize publication approval in the attached specification. No preview PR, hosted CI run, merge, Pages change or prerelease was created. Resume at the reviewed local tip after direct chat approval for the GitHub upload.
+
+Added a versioned model inventory endpoint and CPU autoencoder evaluator with matched held-out comparisons. PyTorch is absent locally. The fresh capture execution was blocked by automatic review, which flagged an unexpected external connection. Do not count that capture as verified. The hosted jobs are the remaining verification path.
