@@ -1,6 +1,6 @@
 # CausalOps | Local reliability lab
 
-Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.0.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
+Investigate cascading failures in a simulated commerce application. Compare probable causes, review the supporting spans and approve a narrowly scoped recovery. This 1.1.0 release uses Python, SQLite, SVG and browser JavaScript. Optional evaluation uses scikit-learn.
 
 ![Inventory slowdown and users outage captured in Edge](docs/dashboard-multiple.png)
 
