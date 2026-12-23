@@ -18,3 +18,4 @@
 !drift_runs/
 !drift_runs/*/
 !drift_runs/*/summary.json
+!docs/cpu-evaluation.json

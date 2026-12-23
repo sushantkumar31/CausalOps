@@ -13,6 +13,7 @@ def probe_plan(target):
 
 
 def main():
+    from diagnosis import PATHS
     from services import invoke
 
     payload = json.load(sys.stdin)
@@ -21,6 +22,10 @@ def main():
         trace = uuid.uuid4().hex
         spans = invoke(payload["ports"], payload["token"], root, route,
                        payload["faults"], trace)
+        chain = PATHS[route]
+        expected = tuple(reversed(chain[chain.index(root):]))
+        if all(span["code"] == 200 for span in spans) and tuple(span["service"] for span in spans) != expected:
+            raise ValueError("Incomplete healthy verification trace")
         spans[-1]["parent"] = None
         rows.extend(spans)
     json.dump(rows, sys.stdout)

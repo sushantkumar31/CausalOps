@@ -1,0 +1,450 @@
+{
+  "model": "cpu-autoencoder-v1",
+  "parameters": 45,
+  "reports": [
+    {
+      "seed": 421,
+      "condition": "clean",
+      "cutoff": 1.1191761493682861,
+      "n": 24,
+      "batch_microseconds": 444.6620000067014,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 5,
+        "tn": 9,
+        "precision": 0.7,
+        "recall": 0.5833333333333334,
+        "f1": 0.6363636363636364,
+        "false_alarm": 0.25
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 421,
+      "condition": "noise",
+      "cutoff": 1.1191761493682861,
+      "n": 24,
+      "batch_microseconds": 394.1470000086156,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 9,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "false_alarm": 0.75
+      },
+      "forest": {
+        "tp": 11,
+        "fp": 10,
+        "fn": 1,
+        "tn": 2,
+        "precision": 0.5238095238095238,
+        "recall": 0.9166666666666666,
+        "f1": 0.6666666666666666,
+        "false_alarm": 0.8333333333333334
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "false_alarm": 1.0
+      }
+    },
+    {
+      "seed": 421,
+      "condition": "missing",
+      "cutoff": 1.1191761493682861,
+      "n": 24,
+      "batch_microseconds": 375.6979999991472,
+      "autoencoder": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 4,
+        "tn": 9,
+        "precision": 0.7272727272727273,
+        "recall": 0.6666666666666666,
+        "f1": 0.6956521739130435,
+        "false_alarm": 0.25
+      },
+      "statistical": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 421,
+      "condition": "no_events",
+      "cutoff": 1.1191761493682861,
+      "n": 24,
+      "batch_microseconds": 383.48000001064975,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 7,
+        "fp": 3,
+        "fn": 5,
+        "tn": 9,
+        "precision": 0.7,
+        "recall": 0.5833333333333334,
+        "f1": 0.6363636363636364,
+        "false_alarm": 0.25
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 852,
+      "condition": "clean",
+      "cutoff": 0.9958625435829163,
+      "n": 24,
+      "batch_microseconds": 416.2999999977046,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 10,
+        "fp": 7,
+        "fn": 2,
+        "tn": 5,
+        "precision": 0.5882352941176471,
+        "recall": 0.8333333333333334,
+        "f1": 0.6896551724137931,
+        "false_alarm": 0.5833333333333334
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 852,
+      "condition": "noise",
+      "cutoff": 0.9958625435829163,
+      "n": 24,
+      "batch_microseconds": 386.5349999898626,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 9,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "false_alarm": 0.75
+      },
+      "forest": {
+        "tp": 11,
+        "fp": 11,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.5,
+        "recall": 0.9166666666666666,
+        "f1": 0.6470588235294118,
+        "false_alarm": 0.9166666666666666
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "false_alarm": 1.0
+      }
+    },
+    {
+      "seed": 852,
+      "condition": "missing",
+      "cutoff": 0.9958625435829163,
+      "n": 24,
+      "batch_microseconds": 346.45400000954396,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 7,
+        "fp": 5,
+        "fn": 5,
+        "tn": 7,
+        "precision": 0.5833333333333334,
+        "recall": 0.5833333333333334,
+        "f1": 0.5833333333333334,
+        "false_alarm": 0.4166666666666667
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 852,
+      "condition": "no_events",
+      "cutoff": 0.9958625435829163,
+      "n": 24,
+      "batch_microseconds": 409.82999999528147,
+      "autoencoder": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 10,
+        "fp": 7,
+        "fn": 2,
+        "tn": 5,
+        "precision": 0.5882352941176471,
+        "recall": 0.8333333333333334,
+        "f1": 0.6896551724137931,
+        "false_alarm": 0.5833333333333334
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 1263,
+      "condition": "clean",
+      "cutoff": 1.9045106172561646,
+      "n": 24,
+      "batch_microseconds": 426.2149999902931,
+      "autoencoder": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 5,
+        "tn": 10,
+        "precision": 0.7777777777777778,
+        "recall": 0.5833333333333334,
+        "f1": 0.6666666666666666,
+        "false_alarm": 0.16666666666666666
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 1263,
+      "condition": "noise",
+      "cutoff": 1.9045106172561646,
+      "n": 24,
+      "batch_microseconds": 389.22899999249694,
+      "autoencoder": {
+        "tp": 11,
+        "fp": 12,
+        "fn": 1,
+        "tn": 0,
+        "precision": 0.4782608695652174,
+        "recall": 0.9166666666666666,
+        "f1": 0.6285714285714286,
+        "false_alarm": 1.0
+      },
+      "forest": {
+        "tp": 10,
+        "fp": 12,
+        "fn": 2,
+        "tn": 0,
+        "precision": 0.45454545454545453,
+        "recall": 0.8333333333333334,
+        "f1": 0.5882352941176471,
+        "false_alarm": 1.0
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "false_alarm": 1.0
+      }
+    },
+    {
+      "seed": 1263,
+      "condition": "missing",
+      "cutoff": 1.9045106172561646,
+      "n": 24,
+      "batch_microseconds": 352.56399999639143,
+      "autoencoder": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 6,
+        "fp": 4,
+        "fn": 6,
+        "tn": 8,
+        "precision": 0.6,
+        "recall": 0.5,
+        "f1": 0.5454545454545454,
+        "false_alarm": 0.3333333333333333
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    },
+    {
+      "seed": 1263,
+      "condition": "no_events",
+      "cutoff": 1.9045106172561646,
+      "n": 24,
+      "batch_microseconds": 393.63599999830967,
+      "autoencoder": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_alarm": 0.0
+      },
+      "forest": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 5,
+        "tn": 10,
+        "precision": 0.7777777777777778,
+        "recall": 0.5833333333333334,
+        "f1": 0.6666666666666666,
+        "false_alarm": 0.16666666666666666
+      },
+      "statistical": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm": 0.0
+      }
+    }
+  ]
+}

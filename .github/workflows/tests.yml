@@ -23,6 +23,14 @@ jobs:
       - run: python check.py
       - run: python -S build_demo.py
       - run: python -S release.py
+      - if: runner.os == 'Linux' && matrix.python == '3.12' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-package
+          path: |
+            CausalOps-1.1.0.zip
+            CausalOps-1.1.0.sha256
+          if-no-files-found: error
       - run: python -m unittest -v test_integrations.Audit.test_sdk
       - if: runner.os == 'Windows'
         run: python browser_check.py
@@ -75,3 +83,30 @@ jobs:
           name: cpu-evaluation
           path: cpu-evaluation.json
           if-no-files-found: error
+
+  release-v1-1-0:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, offline-ml, container, cpu-autoencoder]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    concurrency: causalops-release-v1-1-0
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release-package
+      - name: Publish verified stable package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum --check CausalOps-1.1.0.sha256
+          if gh release view v1.1.0 > /dev/null 2>&1; then
+            echo 'v1.1.0 already exists; preserving the published release.'
+            exit 0
+          fi
+          gh release create v1.1.0 CausalOps-1.1.0.zip CausalOps-1.1.0.sha256             --target "$GITHUB_SHA" --latest --title "CausalOps v1.1.0"             --notes "Run python app.py from the extracted archive using Python 3.12, then open http://127.0.0.1:8765. The release includes independent HTTP recovery verification, cited incident evidence, a model inventory and offline model comparison. The active statistical detector remains unchanged."
+          mkdir verification
+          gh release download v1.1.0 --pattern 'CausalOps-1.1.0.*' --dir verification
+          (cd verification && sha256sum --check CausalOps-1.1.0.sha256)

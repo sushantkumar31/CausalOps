@@ -51,3 +51,9 @@ The HTTP recovery verifier now runs outside the controller process. The local as
 Consolidated local verification: 37 tests discovered, 36 passed with FastAPI and one OpenTelemetry SDK skip. Selected-module line coverage was 963/1220 (78.9%), excluding the verifier child process. The assistant fixture replay passed all eight cases. GitHub automatic approval review rejected upload of the preview source because it did not recognize publication approval in the attached specification. No preview PR, hosted CI run, merge, Pages change or prerelease was created. Resume at the reviewed local tip after direct chat approval for the GitHub upload.
 
 Added a versioned model inventory endpoint and CPU autoencoder evaluator with matched held-out comparisons. PyTorch is absent locally. The fresh capture execution was blocked by automatic review, which flagged an unexpected external connection. Do not count that capture as verified. The hosted jobs are the remaining verification path.
+
+## v1.1.0 publication verification
+
+Main 1beae16 passed all seven jobs in GitHub Actions run 51313578239. The existing release ZIP matched its SHA-256 sidecar. CPU artifact 17653203326 was inspected without rerunning evaluation. Mean F1 across seed splits, in autoencoder / Isolation Forest / statistical order: clean 0.9697 / 0.6642 / 1.0000, noise 0.6944 / 0.6340 / 0.6667, missing spans 0.9552 / 0.6081 / 0.9855, and no event tags 0.9697 / 0.6642 / 1.0000. The signed-in GitHub release form disconnected during file attachment. Publication and download verification remain pending.
+
+Flagship finalization adds strict imported span reference validation, sample-gated latency percentiles, full healthy trace checks in the recovery verifier, and a dashboard model comparison tied to the preserved CPU artifact. The release job on main uses the tested archive, waits for the matrix and experiment jobs, and verifies the downloaded checksum after publishing.

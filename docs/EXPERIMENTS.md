@@ -77,3 +77,16 @@ Run `python graph_eval.py validation/1797948056423033100/windows.jsonl`. The rep
 | No event tags | 36/36 | 36/36 | 36/36 | 36/36 |
 
 Candidate ablations hold preparation fixed. The published reference also differs in history use and span aggregation. Within the candidate, the propagation feature reduced noise and missing-span accuracy. Retain the deployed ranker pending fresh held-out results. Counts are preserved in graph-replay.txt.
+
+## Recorded CPU model comparison
+
+The model comparison panel uses the raw CPU artifact from GitHub Actions run 51313578239. The registry returns the source run, artifact ID, seed list and SHA-256 of the recorded JSON. Training uses healthy windows, calibration uses validation windows, and test windows are disjoint. These are synthetic experiments, and the autoencoder never changes the active detector.
+
+| Telemetry | CPU autoencoder | Isolation Forest | Statistical |
+|---|---:|---:|---:|
+| Clean | 0.9697 | 0.6642 | 1.0000 |
+| Noisy | 0.6944 | 0.6340 | 0.6667 |
+| Missing spans | 0.9552 | 0.6081 | 0.9855 |
+| No event tags | 0.9697 | 0.6642 | 1.0000 |
+
+Values are mean F1 across three seed splits. Noise favored the autoencoder in this artifact. Clean and missing-span windows favored the statistical detector. Reported drift reflects changes in observations and needs labels to establish performance degradation.

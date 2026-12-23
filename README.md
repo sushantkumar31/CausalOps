@@ -6,7 +6,7 @@ Investigate cascading failures in a simulated commerce application. Compare prob
 
 ## Run locally
 
-Extract the ZIP into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
+Download the [recommended stable v1.1.0 ZIP](https://github.com/sushantkumar31/CausalOps/releases/download/v1.1.0/CausalOps-1.1.0.zip), extract it into a writable directory and open a terminal there. Use CPython 3.12 with SQLite. The dashboard and tests need no third-party packages.
 
 ```powershell
 python app.py
