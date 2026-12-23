@@ -20,3 +20,7 @@ The design uses a neutral warm surface, an amber selection accent, monospace mea
 ## Verification record
 
 The full local suite reported 38 passes and one optional SDK skip. Edge passed the incident, citation, recovery, navigation, theme and chart checks at 1920×1080, 1440×900, 1366×768, 1024×768, 820×1180, 390×844 and 360×800. Additional captures cover Overview, Incidents, Signals and Recovery in light mode. The empty-state harness now collects actual startup spans without generating an incident before the workflow begins, so a slow cold-start sample cannot consume the fixture's empty state. The isolated Pages build produced only index.html and _headers.
+
+## Runtime sample
+
+A Windows process-tree smoke benchmark used an in-memory database and the real five HTTP workers. The server answered its first health probe in 1.094 s. An eight-second idle sample used 0.0625 controller CPU seconds, compared with 0.0938 during 32 state requests at four polls per second. State responses had 5.151 ms median and 25.457 ms p95 latency, with a median body of 28,083 bytes. Observed working sets were 25.97 MiB for the controller and 156.76 MiB summed across the controller and five worker processes while polling. The sum may count shared pages multiple times. These are short local measurements, not a load test or a browser render benchmark.

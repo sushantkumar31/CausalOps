@@ -61,7 +61,7 @@ def openapi():
             paths.setdefault(name,{})[method]=op
     for url,mime in [("/prometheus","text/plain"),("/recorded","text/html")]:
         paths[url]={"get":{"responses":{"200":{"description":"Local view","content":{mime:{"schema":{"type":"string"}}}}}}}
-    return dict(openapi="3.1.0",info=dict(title="CausalOps local lab",version="1.2.0"),
+    return dict(openapi="3.1.0",info=dict(title="CausalOps local lab",version="1.3.0"),
                 components=dict(securitySchemes={"session":{"type":"apiKey","in":"header","name":"X-Lab"}}),
                 paths=paths)
 
