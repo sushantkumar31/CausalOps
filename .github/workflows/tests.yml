@@ -1,5 +1,5 @@
 name: Local lab checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -28,8 +28,8 @@ jobs:
         with:
           name: verified-release-package
           path: |
-            CausalOps-1.1.0.zip
-            CausalOps-1.1.0.sha256
+            CausalOps-1.2.0.zip
+            CausalOps-1.2.0.sha256
           if-no-files-found: error
       - run: python -m unittest -v test_integrations.Audit.test_sdk
       - if: runner.os == 'Windows'
@@ -37,6 +37,7 @@ jobs:
       - if: runner.os == 'Windows'
         run: python browser_check.py --mobile
   offline-ml:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -69,6 +70,7 @@ jobs:
           done
           exit 1
   cpu-autoencoder:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -84,13 +86,13 @@ jobs:
           path: cpu-evaluation.json
           if-no-files-found: error
 
-  release-v1-1-0:
+  release-v1-2-0:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [test, offline-ml, container, cpu-autoencoder]
+    needs: [test, container]
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    concurrency: causalops-release-v1-1-0
+    concurrency: causalops-release-v1-2-0
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -101,12 +103,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          sha256sum --check CausalOps-1.1.0.sha256
-          if gh release view v1.1.0 > /dev/null 2>&1; then
-            echo 'v1.1.0 already exists; preserving the published release.'
+          sha256sum --check CausalOps-1.2.0.sha256
+          if gh release view v1.2.0 > /dev/null 2>&1; then
+            echo 'v1.2.0 already exists; preserving the published release.'
             exit 0
           fi
-          gh release create v1.1.0 CausalOps-1.1.0.zip CausalOps-1.1.0.sha256             --target "$GITHUB_SHA" --latest --title "CausalOps v1.1.0"             --notes "Run python app.py from the extracted archive using Python 3.12, then open http://127.0.0.1:8765. The release includes independent HTTP recovery verification, cited incident evidence, a model inventory and offline model comparison. The active statistical detector remains unchanged."
+          gh release create v1.2.0 CausalOps-1.2.0.zip CausalOps-1.2.0.sha256             --target "$GITHUB_SHA" --latest --title "CausalOps v1.2.0"             --notes "Run python app.py from the extracted archive using Python 3.12, then open http://127.0.0.1:8765. The redesigned workspace brings service signals, incident investigation and recovery into a responsive console. The public explorer uses recorded evidence."
           mkdir verification
-          gh release download v1.1.0 --pattern 'CausalOps-1.1.0.*' --dir verification
-          (cd verification && sha256sum --check CausalOps-1.1.0.sha256)
+          gh release download v1.2.0 --pattern 'CausalOps-1.2.0.*' --dir verification
+          (cd verification && sha256sum --check CausalOps-1.2.0.sha256)

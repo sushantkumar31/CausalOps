@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parent
-ARCHIVE=ROOT/"CausalOps-1.1.0.zip"
+ARCHIVE=ROOT/"CausalOps-1.2.0.zip"
 PATTERNS=("LICENSE","Dockerfile",".dockerignore","*.py","*.md","*.toml","requirements*.txt","raw.jsonl","results.json","performance.json",
           "http_benchmark.json","index.html",".github/workflows/tests.yml",".gitignore",
           "docs/*.md","docs/*.png","docs/*.txt","docs/*.html","docs/*.json",
